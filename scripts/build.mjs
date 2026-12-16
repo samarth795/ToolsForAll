@@ -14,12 +14,12 @@ const SITE = {
   email: "samarthkapadia39@gmail.com",
 };
 const CAT_MODULE = {
-  "PDF": ["pdf.js", "pdf2.js"], "Image": ["image.js", "image2.js"],
-  "Metadata & Privacy": ["metadata.js"], "Text": ["text.js", "text2.js"],
-  "Developer": ["dev.js", "dev2.js"], "Excel & Data": ["data.js"],
-  "Office & Business": ["office.js", "office2.js"], "Calculators": ["calc.js", "calc2.js"],
-  "Generators": ["gen.js"], "Daily & Fun": ["daily.js", "daily2.js"],
-  "Social Media": ["social.js"], "Video & Audio": ["media.js"], "File Tools": ["files.js"],
+  "PDF": ["pdf.js", "pdf2.js", "batch3-pdf.js"], "Image": ["image.js", "image2.js", "batch3-image.js", "batch4-image.js"],
+  "Metadata & Privacy": ["metadata.js", "batch4-privacy.js"], "Text": ["text.js", "text2.js", "batch3-text.js", "batch4-text.js"],
+  "Developer": ["dev.js", "dev2.js", "batch3-dev.js"], "Excel & Data": ["data.js", "batch3-data.js"],
+  "Office & Business": ["office.js", "office2.js", "batch3-office.js", "batch4-office.js"], "Calculators": ["calc.js", "calc2.js", "batch3-calc.js", "batch4-calc.js"],
+  "Generators": ["gen.js", "batch4-text.js"], "Daily & Fun": ["daily.js", "daily2.js", "batch3-daily.js", "batch5-camera.js", "batch5-camera2.js"],
+  "Social Media": ["social.js", "batch3-social.js"], "Video & Audio": ["media.js"], "File Tools": ["files.js", "batch3-files.js"],
 };
 const CAT_COLOR = {
   "PDF": ["#dc2626", "#fdecec"], "Image": ["#2563eb", "#e8effe"],
@@ -46,6 +46,7 @@ cpSync(join(root, "src/core.js"), join(pub, "assets/core.js"));
 cpSync(join(root, "src/style.css"), join(pub, "assets/style.css"));
 cpSync(join(root, "src/home.js"), join(pub, "assets/home.js"));
 cpSync(join(root, "src/coffee.js"), join(pub, "assets/coffee.js"));
+cpSync(join(root, "src/feedback.js"), join(pub, "assets/feedback.js"));
 cpSync(join(root, "src/worker.js"), join(pub, "_worker.js"));
 for (const f of new Set(Object.values(CAT_MODULE).flat())) {
   const src = join(root, "src/modules", f);
@@ -82,13 +83,13 @@ function head(title, desc, path) {
 const header = `<body>
 <header class="site"><div class="wrap header-in">
 <a class="logo" href="/"><span class="logo-mark">🧰</span>Tools<em>ForAll</em></a>
-<nav class="main"><a href="/#tools">All tools</a><a class="nav-popular" href="/#popular">Start here</a><a href="mailto:${SITE.email}">Feedback</a></nav>
+<nav class="main"><a href="/#tools">All tools</a><a class="nav-popular" href="/#popular">Start here</a><a href="#" data-feedback>Feedback</a></nav>
 </div></header>`;
 const footer = `<footer class="site"><div class="wrap">
 <div class="foot-grid">
 <div><h4>🧰 ${SITE.name}</h4><p>${tools.length} free online tools for students, office work, business and daily life. Files are processed in your browser — they are never uploaded to a server.</p></div>
 <div><h4>Popular categories</h4><ul>${cats.slice(0, 6).map((c) => `<li><a href="/#tools" data-cat-link="${esc(c)}">${esc(c)} tools</a></li>`).join("")}</ul></div>
-<div><h4>About</h4><ul><li><a href="mailto:${SITE.email}">Send feedback</a></li><li><a href="${SITE.linkedin}" target="_blank" rel="noopener">Creator on LinkedIn</a></li></ul></div>
+<div><h4>About</h4><ul><li><a href="#" data-feedback>Send feedback</a></li><li><a href="${SITE.linkedin}" target="_blank" rel="noopener">Creator on LinkedIn</a></li></ul></div>
 </div>
 <div class="coffee-strip"><button class="coffee-btn" type="button" data-coffee><span class="steam-wrap" aria-hidden="true"><i class="steam st1"></i><i class="steam st2"></i><i class="steam st3"></i></span><span>☕ Buy me a coffee</span></button><p>ToolsForAll is free forever. If a tool saved your day, a coffee keeps new tools coming.</p></div>
 <div class="foot-bottom"><span>Made by <a href="${SITE.linkedin}" target="_blank" rel="noopener">Samarth Kapadia</a></span><span>Free forever · No sign-up · Private by design</span></div>
@@ -126,11 +127,12 @@ ${popular.map(card).join("\n")}
 ${cats.map((c) => `<section class="block cat-section" data-cat-section="${esc(c)}"><h2>${esc(c)} tools</h2><p class="sub">${tools.filter((t) => t.cat === c).length} free ${esc(c.toLowerCase())} tools, processed in your browser.</p><div class="grid">
 ${tools.filter((t) => t.cat === c).map(card).join("\n")}
 </div></section>`).join("\n")}
-<div class="empty" id="no-results" hidden>No tools match your search. Try “pdf”, “image”, “qr” or “calculator”.<br><br><a href="mailto:${SITE.email}?subject=Tool%20request">Request a tool →</a></div>
+<div class="empty" id="no-results" hidden>No tools match your search. Try “pdf”, “image”, “qr” or “calculator”.<br><br><a href="#" data-feedback>Request a tool →</a></div>
 </main>
 ${footer}
 <script src="/assets/home.js"></script>
 <script src="/assets/coffee.js"></script>
+<script src="/assets/feedback.js"></script>
 </body></html>`;
 write(join(pub, "index.html"), home);
 
@@ -160,6 +162,7 @@ ${CAT_MODULE[t.cat].map((f) => `<script src="/assets/modules/${f}"></script>`).j
 <script>window.TFA.mountTool(${JSON.stringify(t.slug)}, document.getElementById("tool-root"));</script>
 <script src="/assets/home.js"></script>
 <script src="/assets/coffee.js"></script>
+<script src="/assets/feedback.js"></script>
 </body></html>`;
   write(join(pub, "tools", t.slug, "index.html"), page);
 }

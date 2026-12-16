@@ -2324,6 +2324,38 @@ export default {
         headers: { "content-type": "image/svg+xml; charset=utf-8", "cache-control": "no-store" },
       });
     }
+    if (url.pathname === "/api/feedback") {
+      if (request.method !== "POST") return jsonError("Method not allowed", 405);
+      if (!env.FEEDBACK_EMAIL) return jsonError("Feedback is being set up. Please use the email link below.", 503);
+      let body;
+      try { body = await request.json(); } catch (e) { return jsonError("Bad request", 400); }
+      const message = String((body && body.message) || "").trim().slice(0, 4000);
+      const name = String((body && body.name) || "").trim().slice(0, 80);
+      const page = String((body && body.page) || "/").slice(0, 200);
+      if (message.length < 3) return jsonError("Please write a short message first.", 400);
+      try {
+        const res = await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(env.FEEDBACK_EMAIL), {
+          method: "POST",
+          headers: { "content-type": "application/json", "accept": "application/json" },
+          body: JSON.stringify({
+            name: name || "ToolsForAll visitor",
+            message: message,
+            page: page,
+            _subject: "ToolsForAll feedback" + (page && page !== "/" ? " (" + page + ")" : ""),
+            _template: "table"
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || String(data.success) !== "true") {
+          return jsonError("Feedback could not be delivered right now. Please use the email link below.", 502);
+        }
+      } catch (e) {
+        return jsonError("Feedback could not be delivered right now. Please use the email link below.", 502);
+      }
+      return new Response(JSON.stringify({ ok: true }), {
+        headers: { "content-type": "application/json", "cache-control": "no-store" }
+      });
+    }
     if (url.pathname.startsWith("/api/")) return jsonError("Not found", 404);
     const res = await env.ASSETS.fetch(request);
     const headers = new Headers(res.headers);

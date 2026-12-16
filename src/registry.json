@@ -1774,5 +1774,461 @@
   "desc": "Achievement and appreciation certificates",
   "icon": "🏆",
   "popular": false
+ },
+ {
+  "slug": "blank-pdf-maker",
+  "name": "Blank PDF Maker",
+  "cat": "PDF",
+  "desc": "Create blank, ruled, grid or dotted PDF pages",
+  "icon": "📄",
+  "popular": false
+ },
+ {
+  "slug": "pdf-page-counter",
+  "name": "PDF Page Counter & Info",
+  "cat": "PDF",
+  "desc": "Count PDF pages and see page sizes and document info",
+  "icon": "🔢",
+  "popular": false
+ },
+ {
+  "slug": "bulk-file-renamer",
+  "name": "Bulk File Renamer",
+  "cat": "File Tools",
+  "desc": "Rename many files with a pattern and download as ZIP",
+  "icon": "🏷️",
+  "popular": true
+ },
+ {
+  "slug": "duplicate-file-finder",
+  "name": "Duplicate File Finder",
+  "cat": "File Tools",
+  "desc": "Find exact duplicate files by hash, in your browser",
+  "icon": "👯",
+  "popular": false
+ },
+ {
+  "slug": "split-join-file",
+  "name": "Split & Join File",
+  "cat": "File Tools",
+  "desc": "Split a large file into parts and join parts back",
+  "icon": "🧩",
+  "popular": false
+ },
+ {
+  "slug": "text-file-merger",
+  "name": "Text File Merger",
+  "cat": "File Tools",
+  "desc": "Merge multiple text files into one",
+  "icon": "📚",
+  "popular": false
+ },
+ {
+  "slug": "photo-filters",
+  "name": "Photo Filters",
+  "cat": "Image",
+  "desc": "Sepia, vintage, cool and warm photo filters",
+  "icon": "🎞️",
+  "popular": true
+ },
+ {
+  "slug": "aspect-ratio-calculator",
+  "name": "Aspect Ratio Calculator",
+  "cat": "Image",
+  "desc": "Simplify ratios and resize by aspect ratio",
+  "icon": "📐",
+  "popular": false
+ },
+ {
+  "slug": "make-image-transparent",
+  "name": "Make Image Transparent",
+  "cat": "Image",
+  "desc": "Remove white or a chosen colour from an image",
+  "icon": "🫥",
+  "popular": false
+ },
+ {
+  "slug": "reading-time-calculator",
+  "name": "Reading Time Calculator",
+  "cat": "Text",
+  "desc": "Reading and speaking time for any text",
+  "icon": "⏱️",
+  "popular": false
+ },
+ {
+  "slug": "word-frequency-counter",
+  "name": "Word Frequency Counter",
+  "cat": "Text",
+  "desc": "Most used words in your text with counts",
+  "icon": "📊",
+  "popular": false
+ },
+ {
+  "slug": "text-summariser",
+  "name": "Text Summariser",
+  "cat": "Text",
+  "desc": "Shorten long text with an extractive summary",
+  "icon": "✂️",
+  "popular": false
+ },
+ {
+  "slug": "morse-code-translator",
+  "name": "Morse Code Translator",
+  "cat": "Text",
+  "desc": "Convert text to Morse code and back, with sound",
+  "icon": "📡",
+  "popular": false
+ },
+ {
+  "slug": "text-binary-converter",
+  "name": "Text to Binary Converter",
+  "cat": "Text",
+  "desc": "Convert text to binary code and back",
+  "icon": "01",
+  "popular": false
+ },
+ {
+  "slug": "yaml-to-json",
+  "name": "YAML to JSON",
+  "cat": "Developer",
+  "desc": "Convert YAML config to JSON",
+  "icon": "🔁",
+  "popular": false
+ },
+ {
+  "slug": "json-to-yaml",
+  "name": "JSON to YAML",
+  "cat": "Developer",
+  "desc": "Convert JSON to clean YAML",
+  "icon": "🔁",
+  "popular": false
+ },
+ {
+  "slug": "xml-to-json",
+  "name": "XML to JSON",
+  "cat": "Developer",
+  "desc": "Convert XML data to JSON",
+  "icon": "🏷️",
+  "popular": false
+ },
+ {
+  "slug": "markdown-table-generator",
+  "name": "Markdown Table Generator",
+  "cat": "Developer",
+  "desc": "Build Markdown tables visually",
+  "icon": "▦",
+  "popular": false
+ },
+ {
+  "slug": "utm-link-builder",
+  "name": "UTM Link Builder",
+  "cat": "Developer",
+  "desc": "Add UTM tracking parameters to any link",
+  "icon": "🔗",
+  "popular": false
+ },
+ {
+  "slug": "browser-info",
+  "name": "My Browser & Screen Info",
+  "cat": "Developer",
+  "desc": "See your browser, screen, language and timezone info",
+  "icon": "🖥️",
+  "popular": false
+ },
+ {
+  "slug": "csv-column-extractor",
+  "name": "CSV Column Extractor",
+  "cat": "Excel & Data",
+  "desc": "Keep only the columns you choose from a CSV",
+  "icon": "📗",
+  "popular": false
+ },
+ {
+  "slug": "transpose-csv",
+  "name": "Transpose CSV",
+  "cat": "Excel & Data",
+  "desc": "Swap CSV rows and columns",
+  "icon": "🔄",
+  "popular": false
+ },
+ {
+  "slug": "id-card-maker",
+  "name": "ID Card Maker",
+  "cat": "Office & Business",
+  "desc": "Design an ID card with photo and download it",
+  "icon": "🪪",
+  "popular": true
+ },
+ {
+  "slug": "offer-letter-maker",
+  "name": "Offer Letter Maker",
+  "cat": "Office & Business",
+  "desc": "Create a job offer letter for a candidate",
+  "icon": "💼",
+  "popular": false
+ },
+ {
+  "slug": "resignation-letter-maker",
+  "name": "Resignation Letter Maker",
+  "cat": "Office & Business",
+  "desc": "Write a polite resignation letter",
+  "icon": "✉️",
+  "popular": false
+ },
+ {
+  "slug": "leave-application-maker",
+  "name": "Leave Application Maker",
+  "cat": "Office & Business",
+  "desc": "Write a leave application for office or school",
+  "icon": "🌴",
+  "popular": false
+ },
+ {
+  "slug": "email-signature-generator",
+  "name": "Email Signature Generator",
+  "cat": "Office & Business",
+  "desc": "Create a professional HTML email signature",
+  "icon": "✒️",
+  "popular": false
+ },
+ {
+  "slug": "fd-calculator",
+  "name": "FD Calculator",
+  "cat": "Calculators",
+  "desc": "Fixed deposit maturity value and interest",
+  "icon": "🏦",
+  "popular": true
+ },
+ {
+  "slug": "rd-calculator",
+  "name": "RD Calculator",
+  "cat": "Calculators",
+  "desc": "Recurring deposit maturity value and interest",
+  "icon": "🏦",
+  "popular": false
+ },
+ {
+  "slug": "ppf-calculator",
+  "name": "PPF Calculator",
+  "cat": "Calculators",
+  "desc": "Public Provident Fund growth year by year",
+  "icon": "🇮🇳",
+  "popular": true
+ },
+ {
+  "slug": "fuel-cost-calculator",
+  "name": "Fuel Cost Calculator",
+  "cat": "Calculators",
+  "desc": "Trip fuel cost from distance and mileage",
+  "icon": "⛽",
+  "popular": false
+ },
+ {
+  "slug": "electricity-bill-calculator",
+  "name": "Electricity Bill Calculator",
+  "cat": "Calculators",
+  "desc": "Estimate your electricity bill from units used",
+  "icon": "💡",
+  "popular": false
+ },
+ {
+  "slug": "date-add-subtract",
+  "name": "Date Add / Subtract Calculator",
+  "cat": "Calculators",
+  "desc": "Add or subtract days, months and years from a date",
+  "icon": "📅",
+  "popular": false
+ },
+ {
+  "slug": "sleep-calculator",
+  "name": "Sleep Calculator",
+  "cat": "Calculators",
+  "desc": "Best bedtime and wake-up times by sleep cycles",
+  "icon": "😴",
+  "popular": false
+ },
+ {
+  "slug": "metronome",
+  "name": "Metronome",
+  "cat": "Daily & Fun",
+  "desc": "Online metronome with tap tempo for practice",
+  "icon": "🎵",
+  "popular": false
+ },
+ {
+  "slug": "whatsapp-link-generator",
+  "name": "WhatsApp Link Generator",
+  "cat": "Social Media",
+  "desc": "Create a wa.me chat link with a prefilled message",
+  "icon": "💬",
+  "popular": true
+ },
+ {
+  "slug": "height-calculator",
+  "name": "Height Calculator",
+  "cat": "Calculators",
+  "desc": "Convert height units and estimate a child's adult height",
+  "icon": "📏",
+  "popular": true
+ },
+ {
+  "slug": "ideal-weight-calculator",
+  "name": "Ideal Weight Calculator",
+  "cat": "Calculators",
+  "desc": "Healthy weight range for your height",
+  "icon": "⚖️",
+  "popular": false
+ },
+ {
+  "slug": "body-fat-calculator",
+  "name": "Body Fat Calculator",
+  "cat": "Calculators",
+  "desc": "Estimate body fat with the US Navy formula",
+  "icon": "🧍",
+  "popular": false
+ },
+ {
+  "slug": "water-intake-calculator",
+  "name": "Water Intake Calculator",
+  "cat": "Calculators",
+  "desc": "How much water to drink daily for your weight",
+  "icon": "💧",
+  "popular": false
+ },
+ {
+  "slug": "face-blur-privacy",
+  "name": "Face Blur for Privacy",
+  "cat": "Image",
+  "desc": "Automatically detect and blur faces in a photo on your device",
+  "icon": "🕶️",
+  "popular": true
+ },
+ {
+  "slug": "background-remover",
+  "name": "Background Remover",
+  "cat": "Image",
+  "desc": "Remove a photo background on your device, best for people",
+  "icon": "✂️",
+  "popular": true
+ },
+ {
+  "slug": "photo-to-sketch",
+  "name": "Photo to Sketch",
+  "cat": "Image",
+  "desc": "Turn a photo into a pencil sketch drawing",
+  "icon": "✏️",
+  "popular": false
+ },
+ {
+  "slug": "signature-extractor",
+  "name": "Signature Extractor",
+  "cat": "Image",
+  "desc": "Extract a signature from a photo as transparent PNG",
+  "icon": "✒️",
+  "popular": false
+ },
+ {
+  "slug": "object-detector",
+  "name": "Object Detector in Photo",
+  "cat": "Image",
+  "desc": "Detect and label objects in a photo on your device",
+  "icon": "🔍",
+  "popular": false
+ },
+ {
+  "slug": "sentiment-analyzer",
+  "name": "Sentiment Analyzer",
+  "cat": "Text",
+  "desc": "Check if text sounds positive, negative or neutral",
+  "icon": "💬",
+  "popular": false
+ },
+ {
+  "slug": "keyword-extractor",
+  "name": "Keyword Extractor",
+  "cat": "Text",
+  "desc": "Find the most important keywords in any text",
+  "icon": "🔑",
+  "popular": false
+ },
+ {
+  "slug": "language-detector",
+  "name": "Language Detector",
+  "cat": "Text",
+  "desc": "Detect the language of a piece of text",
+  "icon": "🌍",
+  "popular": false
+ },
+ {
+  "slug": "study-notes-maker",
+  "name": "Study Notes Maker",
+  "cat": "Text",
+  "desc": "Turn long text into headings and bullet notes",
+  "icon": "📚",
+  "popular": true
+ },
+ {
+  "slug": "quiz-generator",
+  "name": "Quiz Generator from Text",
+  "cat": "Generators",
+  "desc": "Make fill-in-the-blank quiz questions from text",
+  "icon": "❓",
+  "popular": false
+ },
+ {
+  "slug": "resume-score-checker",
+  "name": "Resume Score Checker",
+  "cat": "Office & Business",
+  "desc": "Score your resume text and get improvement tips",
+  "icon": "📄",
+  "popular": true
+ },
+ {
+  "slug": "spam-message-checker",
+  "name": "Spam Message Checker",
+  "cat": "Metadata & Privacy",
+  "desc": "Check a message for common spam and scam signals",
+  "icon": "🚨",
+  "popular": false
+ },
+ {
+  "slug": "air-canvas",
+  "name": "Air Canvas — 3D Painting",
+  "cat": "Daily & Fun",
+  "desc": "Draw glowing 3D-style art in the air with hand gestures",
+  "icon": "🎨",
+  "popular": true
+ },
+ {
+  "slug": "hand-gesture-detector",
+  "name": "Hand Gesture Detector",
+  "cat": "Daily & Fun",
+  "desc": "Detect hand gestures live with your camera, on your device",
+  "icon": "✋",
+  "popular": false
+ },
+ {
+  "slug": "air-piano",
+  "name": "Air Piano",
+  "cat": "Daily & Fun",
+  "desc": "Play piano notes by moving your hand in front of the camera",
+  "icon": "🎹",
+  "popular": false
+ },
+ {
+  "slug": "face-filter-camera",
+  "name": "Face Filter Camera",
+  "cat": "Daily & Fun",
+  "desc": "Fun glasses, hat and moustache filters with your camera",
+  "icon": "🤳",
+  "popular": false
+ },
+ {
+  "slug": "motion-detector-camera",
+  "name": "Motion Detector Camera",
+  "cat": "Daily & Fun",
+  "desc": "Detect movement with your camera, fully private and local",
+  "icon": "📹",
+  "popular": false
  }
 ]

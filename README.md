@@ -1,6 +1,6 @@
 # ToolsForAll — free online tools for everyone
 
-222 free small tools in one website: PDF, image, image metadata (EXIF) & privacy,
+279 free small tools in one website: PDF, image, image metadata (EXIF) & privacy,
 text, developer, Excel/CSV, office & business (resume, invoice, rent receipt,
 salary slip, GST), calculators, generators, daily/fun and social-media tools.
 For students, office/corporate users, job seekers, business owners, developers
@@ -75,7 +75,7 @@ stored as `src/og-image.png.b64` in git; the build decodes it.
 ## Phase 2 (needs server/AI — not claimed on the site)
 
 PDF ↔ Word/Excel with fidelity, AI writing/image tools, background remover,
-video transcription, link shortener. Batch 2 (222 tools) added general PDF,
+video transcription, link shortener. Batch 2 (279 tools) added general PDF,
 image, video/audio, text, file, calculator, daily, developer and office
 tools, all browser-only, plus animated/shiny motion and coffee support.
 

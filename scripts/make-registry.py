@@ -226,6 +226,63 @@ logo-maker|Logo Maker|Office & Business|Simple text logo maker with icons and co
 poster-maker|Poster Maker|Office & Business|Design posters for events and offers|🪧|0
 invitation-maker|Invitation Maker|Office & Business|Birthday and event invitation cards|💌|0
 certificate-maker|Certificate Maker|Office & Business|Achievement and appreciation certificates|🏆|0
+blank-pdf-maker|Blank PDF Maker|PDF|Create blank, ruled, grid or dotted PDF pages|📄|0
+pdf-page-counter|PDF Page Counter & Info|PDF|Count PDF pages and see page sizes and document info|🔢|0
+bulk-file-renamer|Bulk File Renamer|File Tools|Rename many files with a pattern and download as ZIP|🏷️|1
+duplicate-file-finder|Duplicate File Finder|File Tools|Find exact duplicate files by hash, in your browser|👯|0
+split-join-file|Split & Join File|File Tools|Split a large file into parts and join parts back|🧩|0
+text-file-merger|Text File Merger|File Tools|Merge multiple text files into one|📚|0
+photo-filters|Photo Filters|Image|Sepia, vintage, cool and warm photo filters|🎞️|1
+aspect-ratio-calculator|Aspect Ratio Calculator|Image|Simplify ratios and resize by aspect ratio|📐|0
+make-image-transparent|Make Image Transparent|Image|Remove white or a chosen colour from an image|🫥|0
+reading-time-calculator|Reading Time Calculator|Text|Reading and speaking time for any text|⏱️|0
+word-frequency-counter|Word Frequency Counter|Text|Most used words in your text with counts|📊|0
+text-summariser|Text Summariser|Text|Shorten long text with an extractive summary|✂️|0
+morse-code-translator|Morse Code Translator|Text|Convert text to Morse code and back, with sound|📡|0
+text-binary-converter|Text to Binary Converter|Text|Convert text to binary code and back|01|0
+yaml-to-json|YAML to JSON|Developer|Convert YAML config to JSON|🔁|0
+json-to-yaml|JSON to YAML|Developer|Convert JSON to clean YAML|🔁|0
+xml-to-json|XML to JSON|Developer|Convert XML data to JSON|🏷️|0
+markdown-table-generator|Markdown Table Generator|Developer|Build Markdown tables visually|▦|0
+utm-link-builder|UTM Link Builder|Developer|Add UTM tracking parameters to any link|🔗|0
+browser-info|My Browser & Screen Info|Developer|See your browser, screen, language and timezone info|🖥️|0
+csv-column-extractor|CSV Column Extractor|Excel & Data|Keep only the columns you choose from a CSV|📗|0
+transpose-csv|Transpose CSV|Excel & Data|Swap CSV rows and columns|🔄|0
+id-card-maker|ID Card Maker|Office & Business|Design an ID card with photo and download it|🪪|1
+offer-letter-maker|Offer Letter Maker|Office & Business|Create a job offer letter for a candidate|💼|0
+resignation-letter-maker|Resignation Letter Maker|Office & Business|Write a polite resignation letter|✉️|0
+leave-application-maker|Leave Application Maker|Office & Business|Write a leave application for office or school|🌴|0
+email-signature-generator|Email Signature Generator|Office & Business|Create a professional HTML email signature|✒️|0
+fd-calculator|FD Calculator|Calculators|Fixed deposit maturity value and interest|🏦|1
+rd-calculator|RD Calculator|Calculators|Recurring deposit maturity value and interest|🏦|0
+ppf-calculator|PPF Calculator|Calculators|Public Provident Fund growth year by year|🇮🇳|1
+fuel-cost-calculator|Fuel Cost Calculator|Calculators|Trip fuel cost from distance and mileage|⛽|0
+electricity-bill-calculator|Electricity Bill Calculator|Calculators|Estimate your electricity bill from units used|💡|0
+date-add-subtract|Date Add / Subtract Calculator|Calculators|Add or subtract days, months and years from a date|📅|0
+sleep-calculator|Sleep Calculator|Calculators|Best bedtime and wake-up times by sleep cycles|😴|0
+metronome|Metronome|Daily & Fun|Online metronome with tap tempo for practice|🎵|0
+whatsapp-link-generator|WhatsApp Link Generator|Social Media|Create a wa.me chat link with a prefilled message|💬|1
+height-calculator|Height Calculator|Calculators|Convert height units and estimate a child's adult height|📏|1
+ideal-weight-calculator|Ideal Weight Calculator|Calculators|Healthy weight range for your height|⚖️|0
+body-fat-calculator|Body Fat Calculator|Calculators|Estimate body fat with the US Navy formula|🧍|0
+water-intake-calculator|Water Intake Calculator|Calculators|How much water to drink daily for your weight|💧|0
+face-blur-privacy|Face Blur for Privacy|Image|Automatically detect and blur faces in a photo on your device|🕶️|1
+background-remover|Background Remover|Image|Remove a photo background on your device, best for people|✂️|1
+photo-to-sketch|Photo to Sketch|Image|Turn a photo into a pencil sketch drawing|✏️|0
+signature-extractor|Signature Extractor|Image|Extract a signature from a photo as transparent PNG|✒️|0
+object-detector|Object Detector in Photo|Image|Detect and label objects in a photo on your device|🔍|0
+sentiment-analyzer|Sentiment Analyzer|Text|Check if text sounds positive, negative or neutral|💬|0
+keyword-extractor|Keyword Extractor|Text|Find the most important keywords in any text|🔑|0
+language-detector|Language Detector|Text|Detect the language of a piece of text|🌍|0
+study-notes-maker|Study Notes Maker|Text|Turn long text into headings and bullet notes|📚|1
+quiz-generator|Quiz Generator from Text|Generators|Make fill-in-the-blank quiz questions from text|❓|0
+resume-score-checker|Resume Score Checker|Office & Business|Score your resume text and get improvement tips|📄|1
+spam-message-checker|Spam Message Checker|Metadata & Privacy|Check a message for common spam and scam signals|🚨|0
+air-canvas|Air Canvas — 3D Painting|Daily & Fun|Draw glowing 3D-style art in the air with hand gestures|🎨|1
+hand-gesture-detector|Hand Gesture Detector|Daily & Fun|Detect hand gestures live with your camera, on your device|✋|0
+air-piano|Air Piano|Daily & Fun|Play piano notes by moving your hand in front of the camera|🎹|0
+face-filter-camera|Face Filter Camera|Daily & Fun|Fun glasses, hat and moustache filters with your camera|🤳|0
+motion-detector-camera|Motion Detector Camera|Daily & Fun|Detect movement with your camera, fully private and local|📹|0
 """.strip()
 
 tools = []
