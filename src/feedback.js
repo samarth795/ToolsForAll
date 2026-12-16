@@ -70,7 +70,7 @@
     }, 250);
   }
   document.addEventListener("click", function (e) {
-    var b = e.target.closest ? e.target.closest("[data-feedback]") : null;
+    var b = e.target.closest ? e.target.closest("[data-feedback], a[href^=\"mailto:\"]") : null;
     if (!b) return;
     e.preventDefault();
     open();
