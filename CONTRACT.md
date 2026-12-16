@@ -25,6 +25,7 @@ Rules:
 - Live-update on input where natural (calculators, counters); explicit button for file processing/downloads.
 - Downloads: `h.download(blob, "name.ext")`.
 - CDN globals: PDFLib (pdfLib), pdfjsLib (pdfJs; set `pdfjsLib.GlobalWorkerOptions.workerSrc = h.CDN.pdfJsWorker`), exifr, piexif, qrcode (qrcode-generator: `var q=qrcode(0,"M");q.addData(text);q.make();q.createSvgTag({cellSize:6,margin:8,scalable:true})`), JsBarcode, heic2any, XLSX, JSZip, Tesseract, marked.
+- Batch-2 CDN: pdfLibEnc (@cantoo/pdf-lib, also global PDFLib, encrypt/password load), ffmpeg (FFmpegWASM.FFmpeg) + ffmpegUtil (FFmpegUtil.toBlobURL/fetchFile; core from @ffmpeg/core@0.12.10 jsdelivr umd), gif (GIF; workerScript via Blob URL from h.CDN.gifWorker text), jsqr (jsQR), zxing (ZXing), mammoth (mammoth.extractRawText). Dictionary tool may fetch dictionaryapi.dev (labelled); no other network calls.
 - Keep each tool compact but complete: sensible defaults, sample-friendly, clear result + download/copy where relevant.
 - Indian context where relevant (₹, Indian number format via h.inr/h.fmtNum, GST slabs, CGPA x9.5).
 - After writing, run `node --check <file>` and fix syntax errors.

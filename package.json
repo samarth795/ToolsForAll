@@ -2,7 +2,7 @@
   "name": "toolsforall",
   "version": "1.0.0",
   "private": true,
-  "description": "ToolsForAll — 146 free online tools for everyone. Files processed in the browser.",
+  "description": "ToolsForAll — 222 free online tools for everyone. Files processed in the browser.",
   "scripts": {
     "build": "node scripts/build.mjs",
     "test": "node test/run-tests.mjs"

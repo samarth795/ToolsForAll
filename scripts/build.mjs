@@ -14,10 +14,12 @@ const SITE = {
   email: "samarthkapadia39@gmail.com",
 };
 const CAT_MODULE = {
-  "PDF": "pdf.js", "Image": "image.js", "Metadata & Privacy": "metadata.js",
-  "Text": "text.js", "Developer": "dev.js", "Excel & Data": "data.js",
-  "Office & Business": "office.js", "Calculators": "calc.js",
-  "Generators": "gen.js", "Daily & Fun": "daily.js", "Social Media": "social.js",
+  "PDF": ["pdf.js", "pdf2.js"], "Image": ["image.js", "image2.js"],
+  "Metadata & Privacy": ["metadata.js"], "Text": ["text.js", "text2.js"],
+  "Developer": ["dev.js", "dev2.js"], "Excel & Data": ["data.js"],
+  "Office & Business": ["office.js", "office2.js"], "Calculators": ["calc.js", "calc2.js"],
+  "Generators": ["gen.js"], "Daily & Fun": ["daily.js", "daily2.js"],
+  "Social Media": ["social.js"], "Video & Audio": ["media.js"], "File Tools": ["files.js"],
 };
 const CAT_COLOR = {
   "PDF": ["#dc2626", "#fdecec"], "Image": ["#2563eb", "#e8effe"],
@@ -25,7 +27,8 @@ const CAT_COLOR = {
   "Developer": ["#334155", "#edf1f5"], "Excel & Data": ["#15803d", "#e8f6ec"],
   "Office & Business": ["#be185d", "#fdeef4"], "Calculators": ["#0369a1", "#e8f3fa"],
   "Generators": ["#c2410c", "#fdefe8"], "Daily & Fun": ["#4d7c0f", "#f2f7e4"],
-  "Social Media": ["#db2777", "#fdeef5"],
+  "Social Media": ["#db2777", "#fdeef5"], "Video & Audio": ["#7c3aed", "#f1eafd"],
+  "File Tools": ["#a16207", "#faf3d7"],
 };
 
 const tools = JSON.parse(readFileSync(join(root, "src/registry.json"), "utf8"));
@@ -42,7 +45,9 @@ const write = (p, content) => { mkdirSync(dirname(p), { recursive: true }); writ
 cpSync(join(root, "src/core.js"), join(pub, "assets/core.js"));
 cpSync(join(root, "src/style.css"), join(pub, "assets/style.css"));
 cpSync(join(root, "src/home.js"), join(pub, "assets/home.js"));
-for (const f of new Set(Object.values(CAT_MODULE))) {
+cpSync(join(root, "src/coffee.js"), join(pub, "assets/coffee.js"));
+cpSync(join(root, "src/worker.js"), join(pub, "_worker.js"));
+for (const f of new Set(Object.values(CAT_MODULE).flat())) {
   const src = join(root, "src/modules", f);
   if (!existsSync(src)) throw new Error("Missing module " + f);
   cpSync(src, join(pub, "assets/modules", f));
@@ -85,6 +90,7 @@ const footer = `<footer class="site"><div class="wrap">
 <div><h4>Popular categories</h4><ul>${cats.slice(0, 6).map((c) => `<li><a href="/#tools" data-cat-link="${esc(c)}">${esc(c)} tools</a></li>`).join("")}</ul></div>
 <div><h4>About</h4><ul><li><a href="mailto:${SITE.email}">Send feedback</a></li><li><a href="${SITE.linkedin}" target="_blank" rel="noopener">Creator on LinkedIn</a></li></ul></div>
 </div>
+<div class="coffee-strip"><button class="coffee-btn" type="button" data-coffee><span class="steam-wrap" aria-hidden="true"><i class="steam st1"></i><i class="steam st2"></i><i class="steam st3"></i></span><span>☕ Buy me a coffee</span></button><p>ToolsForAll is free forever. If a tool saved your day, a coffee keeps new tools coming.</p></div>
 <div class="foot-bottom"><span>Made by <a href="${SITE.linkedin}" target="_blank" rel="noopener">Samarth Kapadia</a></span><span>Free forever · No sign-up · Private by design</span></div>
 </div></footer>`;
 
@@ -104,7 +110,8 @@ ${header}
 <h1>${tools.length} free tools, <em>for everyone</em></h1>
 <p>PDF converter, image tools, metadata remover, resume &amp; invoice makers, calculators and much more — for students, office, business and daily life.</p>
 <div class="search-box"><span class="s-icon">🔍</span><input id="search" type="search" placeholder="Search ${tools.length} tools… try “compress pdf”" aria-label="Search tools" autocomplete="off"></div>
-<div class="trust"><span>🔒 Files never leave your browser</span><span>🆓 100% free</span><span>🚫 No sign-up</span><span>📱 Works on mobile</span></div>
+<div class="trust"><span class="trust-hero">🔒 Files never leave your browser</span><span>🆓 100% free</span><span>🚫 No sign-up</span><span>📱 Works on mobile</span></div>
+<div class="hero-coffee"><button class="coffee-btn coffee-btn-hero" type="button" data-coffee><span class="steam-wrap" aria-hidden="true"><i class="steam st1"></i><i class="steam st2"></i><i class="steam st3"></i></span><span>☕ Buy me a coffee</span></button></div>
 </div></div>
 <main class="wrap" id="tools">
 <div class="cat-bar" id="cat-bar">
@@ -123,6 +130,7 @@ ${tools.filter((t) => t.cat === c).map(card).join("\n")}
 </main>
 ${footer}
 <script src="/assets/home.js"></script>
+<script src="/assets/coffee.js"></script>
 </body></html>`;
 write(join(pub, "index.html"), home);
 
@@ -148,9 +156,10 @@ ${related.map(card).join("\n")}
 </main>
 ${footer}
 <script src="/assets/core.js"></script>
-<script src="/assets/modules/${CAT_MODULE[t.cat]}"></script>
+${CAT_MODULE[t.cat].map((f) => `<script src="/assets/modules/${f}"></script>`).join("\n")}
 <script>window.TFA.mountTool(${JSON.stringify(t.slug)}, document.getElementById("tool-root"));</script>
 <script src="/assets/home.js"></script>
+<script src="/assets/coffee.js"></script>
 </body></html>`;
   write(join(pub, "tools", t.slug, "index.html"), page);
 }

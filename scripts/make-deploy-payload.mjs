@@ -43,5 +43,10 @@ chunks.forEach((c, i) => writeFileSync(join(outDir, `chunk-${i}.json`), JSON.str
 writeFileSync(join(outDir, "manifest.json"), JSON.stringify(manifest));
 writeFileSync(join(outDir, "hashes.json"), JSON.stringify(assets.map((a) => a.hash)));
 const headers = assets.find((a) => a.path === "/_headers");
+// Pages advanced mode: _worker.js travels as _worker.bundle in the deployment
+// form, _headers as its own field — neither is a hashed asset.
+import { copyFileSync, existsSync } from "node:fs";
+if (existsSync(join(pub, "_worker.js"))) copyFileSync(join(pub, "_worker.js"), join(outDir, "_worker.js"));
+if (existsSync(join(pub, "_headers"))) copyFileSync(join(pub, "_headers"), join(outDir, "_headers"));
 console.log(`assets=${assets.length} totalKB=${Math.round(assets.reduce((s, a) => s + a.size, 0) / 1024)} chunks=${chunks.length} headersInManifest=${!!headers}`);
 console.log("chunk sizes KB:", chunks.map((c) => Math.round(c.reduce((s, a) => s + a.base64.length, 0) / 1024)).join(", "));

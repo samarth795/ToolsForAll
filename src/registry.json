@@ -1166,5 +1166,613 @@
   "desc": "Create social share images for links",
   "icon": "🔗",
   "popular": false
+ },
+ {
+  "slug": "protect-pdf",
+  "name": "Protect PDF",
+  "cat": "PDF",
+  "desc": "Add a password to a PDF so only people with it can open it",
+  "icon": "🔒",
+  "popular": true
+ },
+ {
+  "slug": "unlock-pdf",
+  "name": "Unlock PDF",
+  "cat": "PDF",
+  "desc": "Remove the password from a PDF you know the password for",
+  "icon": "🔓",
+  "popular": true
+ },
+ {
+  "slug": "compare-pdf",
+  "name": "Compare PDF",
+  "cat": "PDF",
+  "desc": "Compare two PDFs page by page and spot differences",
+  "icon": "⚖️",
+  "popular": false
+ },
+ {
+  "slug": "redact-pdf",
+  "name": "Redact PDF",
+  "cat": "PDF",
+  "desc": "Black out sensitive areas of a PDF permanently",
+  "icon": "⬛",
+  "popular": false
+ },
+ {
+  "slug": "flatten-pdf",
+  "name": "Flatten PDF",
+  "cat": "PDF",
+  "desc": "Flatten form fields and annotations into the page",
+  "icon": "🫓",
+  "popular": false
+ },
+ {
+  "slug": "pdf-header-footer",
+  "name": "PDF Header & Footer",
+  "cat": "PDF",
+  "desc": "Add header and footer text to every PDF page",
+  "icon": "📰",
+  "popular": false
+ },
+ {
+  "slug": "bates-numbering",
+  "name": "Bates Numbering",
+  "cat": "PDF",
+  "desc": "Stamp Bates numbers on PDF pages for legal documents",
+  "icon": "🔢",
+  "popular": false
+ },
+ {
+  "slug": "n-up-pdf",
+  "name": "N-Up PDF",
+  "cat": "PDF",
+  "desc": "Print multiple PDF pages on one sheet",
+  "icon": "🔲",
+  "popular": false
+ },
+ {
+  "slug": "split-pdf-by-size",
+  "name": "Split PDF by Size",
+  "cat": "PDF",
+  "desc": "Split a large PDF into parts under a size limit",
+  "icon": "✂️",
+  "popular": false
+ },
+ {
+  "slug": "alternate-mix-pdf",
+  "name": "Alternate & Mix PDF",
+  "cat": "PDF",
+  "desc": "Interleave pages from two PDFs (odd/even scans)",
+  "icon": "🔀",
+  "popular": false
+ },
+ {
+  "slug": "grayscale-pdf",
+  "name": "Grayscale PDF",
+  "cat": "PDF",
+  "desc": "Convert a colour PDF to black and white",
+  "icon": "⬜",
+  "popular": false
+ },
+ {
+  "slug": "html-to-pdf",
+  "name": "HTML to PDF",
+  "cat": "PDF",
+  "desc": "Convert HTML code or a web page snippet to PDF",
+  "icon": "🌐",
+  "popular": false
+ },
+ {
+  "slug": "scan-to-pdf",
+  "name": "Scan to PDF",
+  "cat": "PDF",
+  "desc": "Use your camera to scan documents into a PDF",
+  "icon": "📷",
+  "popular": true
+ },
+ {
+  "slug": "fill-pdf-form",
+  "name": "Fill PDF Form",
+  "cat": "PDF",
+  "desc": "Fill in PDF form fields and download the result",
+  "icon": "📝",
+  "popular": false
+ },
+ {
+  "slug": "meme-generator",
+  "name": "Meme Generator",
+  "cat": "Image",
+  "desc": "Add top and bottom text to any image",
+  "icon": "😂",
+  "popular": true
+ },
+ {
+  "slug": "chart-maker",
+  "name": "Chart Maker",
+  "cat": "Image",
+  "desc": "Create bar, line and pie charts from your data",
+  "icon": "📊",
+  "popular": true
+ },
+ {
+  "slug": "circle-crop",
+  "name": "Circle Crop Image",
+  "cat": "Image",
+  "desc": "Crop a photo into a circle with transparency",
+  "icon": "⭕",
+  "popular": false
+ },
+ {
+  "slug": "photo-censor",
+  "name": "Photo Censor",
+  "cat": "Image",
+  "desc": "Blur or pixelate faces and sensitive areas",
+  "icon": "🕶️",
+  "popular": false
+ },
+ {
+  "slug": "watermark-image",
+  "name": "Watermark Image",
+  "cat": "Image",
+  "desc": "Add a text watermark to a photo",
+  "icon": "💧",
+  "popular": false
+ },
+ {
+  "slug": "add-text-image",
+  "name": "Add Text to Image",
+  "cat": "Image",
+  "desc": "Write styled text over any image",
+  "icon": "✍️",
+  "popular": false
+ },
+ {
+  "slug": "gif-maker",
+  "name": "GIF Maker",
+  "cat": "Image",
+  "desc": "Turn a set of images into an animated GIF",
+  "icon": "🎞️",
+  "popular": true
+ },
+ {
+  "slug": "svg-to-png",
+  "name": "SVG to PNG",
+  "cat": "Image",
+  "desc": "Convert SVG vector graphics to PNG at any size",
+  "icon": "🖼️",
+  "popular": false
+ },
+ {
+  "slug": "image-to-base64",
+  "name": "Image to Base64",
+  "cat": "Image",
+  "desc": "Convert an image to a Base64 data URI for code",
+  "icon": "🔡",
+  "popular": false
+ },
+ {
+  "slug": "bulk-resize-images",
+  "name": "Bulk Resize Images",
+  "cat": "Image",
+  "desc": "Resize or compress many images at once, download as ZIP",
+  "icon": "📦",
+  "popular": true
+ },
+ {
+  "slug": "change-image-dpi",
+  "name": "Change Image DPI",
+  "cat": "Image",
+  "desc": "Set image DPI to 200 or 300 for print and forms",
+  "icon": "📏",
+  "popular": false
+ },
+ {
+  "slug": "screenshot-beautifier",
+  "name": "Screenshot Beautifier",
+  "cat": "Image",
+  "desc": "Add gradient background, padding and shadow to screenshots",
+  "icon": "✨",
+  "popular": false
+ },
+ {
+  "slug": "voice-recorder",
+  "name": "Voice Recorder",
+  "cat": "Video & Audio",
+  "desc": "Record audio from your microphone and download it",
+  "icon": "🎙️",
+  "popular": true
+ },
+ {
+  "slug": "screen-recorder",
+  "name": "Screen Recorder",
+  "cat": "Video & Audio",
+  "desc": "Record your screen in the browser and download the video",
+  "icon": "🖥️",
+  "popular": true
+ },
+ {
+  "slug": "audio-trimmer",
+  "name": "Audio Trimmer",
+  "cat": "Video & Audio",
+  "desc": "Cut a section out of an audio file",
+  "icon": "✂️",
+  "popular": false
+ },
+ {
+  "slug": "audio-converter",
+  "name": "Audio Converter",
+  "cat": "Video & Audio",
+  "desc": "Convert audio between MP3, WAV and OGG",
+  "icon": "🔁",
+  "popular": false
+ },
+ {
+  "slug": "volume-booster",
+  "name": "Volume Booster",
+  "cat": "Video & Audio",
+  "desc": "Make a quiet audio file louder",
+  "icon": "🔊",
+  "popular": false
+ },
+ {
+  "slug": "audio-speed-changer",
+  "name": "Audio Speed Changer",
+  "cat": "Video & Audio",
+  "desc": "Speed up or slow down audio playback",
+  "icon": "⏩",
+  "popular": false
+ },
+ {
+  "slug": "ringtone-maker",
+  "name": "Ringtone Maker",
+  "cat": "Video & Audio",
+  "desc": "Cut any song into a phone ringtone",
+  "icon": "📱",
+  "popular": false
+ },
+ {
+  "slug": "mp4-to-mp3",
+  "name": "MP4 to MP3",
+  "cat": "Video & Audio",
+  "desc": "Extract MP3 audio from a video file",
+  "icon": "🎵",
+  "popular": true
+ },
+ {
+  "slug": "trim-video",
+  "name": "Trim Video",
+  "cat": "Video & Audio",
+  "desc": "Cut the start and end off a video",
+  "icon": "🎬",
+  "popular": false
+ },
+ {
+  "slug": "mute-video",
+  "name": "Mute Video",
+  "cat": "Video & Audio",
+  "desc": "Remove the audio track from a video",
+  "icon": "🔇",
+  "popular": false
+ },
+ {
+  "slug": "speech-to-text",
+  "name": "Speech to Text",
+  "cat": "Text",
+  "desc": "Dictate with your microphone and get typed text",
+  "icon": "🎤",
+  "popular": true
+ },
+ {
+  "slug": "text-to-handwriting",
+  "name": "Text to Handwriting",
+  "cat": "Text",
+  "desc": "Turn typed text into handwriting on notebook paper",
+  "icon": "✒️",
+  "popular": true
+ },
+ {
+  "slug": "bionic-reading",
+  "name": "Bionic Reading Converter",
+  "cat": "Text",
+  "desc": "Bold the first letters of words for faster reading",
+  "icon": "👁️",
+  "popular": false
+ },
+ {
+  "slug": "fancy-font-generator",
+  "name": "Fancy Font Generator",
+  "cat": "Text",
+  "desc": "Stylish Unicode fonts for bios and posts",
+  "icon": "𝓕",
+  "popular": true
+ },
+ {
+  "slug": "text-repeater",
+  "name": "Text Repeater",
+  "cat": "Text",
+  "desc": "Repeat text, words or emojis many times",
+  "icon": "🔁",
+  "popular": false
+ },
+ {
+  "slug": "dictionary",
+  "name": "Dictionary & Thesaurus",
+  "cat": "Text",
+  "desc": "Meanings, synonyms and pronunciation of English words",
+  "icon": "📖",
+  "popular": false
+ },
+ {
+  "slug": "zip-maker",
+  "name": "ZIP Maker",
+  "cat": "File Tools",
+  "desc": "Pack files into a ZIP archive",
+  "icon": "🗜️",
+  "popular": true
+ },
+ {
+  "slug": "unzip-extractor",
+  "name": "Unzip Extractor",
+  "cat": "File Tools",
+  "desc": "Open a ZIP file and download its contents",
+  "icon": "📂",
+  "popular": true
+ },
+ {
+  "slug": "epub-to-pdf",
+  "name": "EPUB to PDF",
+  "cat": "File Tools",
+  "desc": "Convert an EPUB ebook into a readable PDF",
+  "icon": "📚",
+  "popular": false
+ },
+ {
+  "slug": "docx-to-txt",
+  "name": "DOCX to TXT",
+  "cat": "File Tools",
+  "desc": "Extract plain text from a Word document",
+  "icon": "📄",
+  "popular": false
+ },
+ {
+  "slug": "txt-to-docx",
+  "name": "TXT to DOCX",
+  "cat": "File Tools",
+  "desc": "Turn plain text into a Word document",
+  "icon": "📄",
+  "popular": false
+ },
+ {
+  "slug": "file-size-converter",
+  "name": "File Size Converter",
+  "cat": "File Tools",
+  "desc": "Convert between bytes, KB, MB, GB and TB",
+  "icon": "💾",
+  "popular": false
+ },
+ {
+  "slug": "scientific-calculator",
+  "name": "Scientific Calculator",
+  "cat": "Calculators",
+  "desc": "Trig, log, powers, roots and constants",
+  "icon": "🧮",
+  "popular": true
+ },
+ {
+  "slug": "mortgage-calculator",
+  "name": "Mortgage Calculator",
+  "cat": "Calculators",
+  "desc": "Home loan payment, interest and amortisation",
+  "icon": "🏠",
+  "popular": false
+ },
+ {
+  "slug": "income-tax-calculator",
+  "name": "Income Tax Calculator",
+  "cat": "Calculators",
+  "desc": "Estimate Indian income tax, old vs new regime",
+  "icon": "🧾",
+  "popular": true
+ },
+ {
+  "slug": "salary-calculator",
+  "name": "Salary Calculator",
+  "cat": "Calculators",
+  "desc": "CTC to in-hand monthly salary estimate",
+  "icon": "💼",
+  "popular": true
+ },
+ {
+  "slug": "percentage-change",
+  "name": "Percentage Change Calculator",
+  "cat": "Calculators",
+  "desc": "Increase or decrease between two values",
+  "icon": "📈",
+  "popular": false
+ },
+ {
+  "slug": "fraction-calculator",
+  "name": "Fraction Calculator",
+  "cat": "Calculators",
+  "desc": "Add, subtract, multiply and simplify fractions",
+  "icon": "➗",
+  "popular": false
+ },
+ {
+  "slug": "gpa-calculator",
+  "name": "GPA Calculator",
+  "cat": "Calculators",
+  "desc": "Grade point average from subjects and credits",
+  "icon": "🎓",
+  "popular": false
+ },
+ {
+  "slug": "grade-calculator",
+  "name": "Grade Calculator",
+  "cat": "Calculators",
+  "desc": "Marks needed in the final exam for your target grade",
+  "icon": "🎓",
+  "popular": false
+ },
+ {
+  "slug": "calendar-maker",
+  "name": "Calendar Maker",
+  "cat": "Daily & Fun",
+  "desc": "Create a printable monthly calendar",
+  "icon": "📅",
+  "popular": false
+ },
+ {
+  "slug": "habit-tracker",
+  "name": "Habit Tracker",
+  "cat": "Daily & Fun",
+  "desc": "Track daily habits, saved in your browser",
+  "icon": "✅",
+  "popular": false
+ },
+ {
+  "slug": "flashcard-maker",
+  "name": "Flashcard Maker",
+  "cat": "Daily & Fun",
+  "desc": "Make study flashcards and flip through them",
+  "icon": "🃏",
+  "popular": false
+ },
+ {
+  "slug": "typing-speed-test",
+  "name": "Typing Speed Test",
+  "cat": "Daily & Fun",
+  "desc": "Measure your typing WPM and accuracy",
+  "icon": "⌨️",
+  "popular": true
+ },
+ {
+  "slug": "mic-test",
+  "name": "Microphone Test",
+  "cat": "Daily & Fun",
+  "desc": "Check your mic level before a call",
+  "icon": "🎙️",
+  "popular": false
+ },
+ {
+  "slug": "webcam-test",
+  "name": "Webcam Test",
+  "cat": "Daily & Fun",
+  "desc": "Preview your camera before a meeting",
+  "icon": "📷",
+  "popular": false
+ },
+ {
+  "slug": "keyboard-test",
+  "name": "Keyboard Test",
+  "cat": "Daily & Fun",
+  "desc": "Test every key on your keyboard",
+  "icon": "⌨️",
+  "popular": false
+ },
+ {
+  "slug": "dead-pixel-test",
+  "name": "Dead Pixel Test",
+  "cat": "Daily & Fun",
+  "desc": "Check your screen for dead or stuck pixels",
+  "icon": "🖥️",
+  "popular": false
+ },
+ {
+  "slug": "code-to-image",
+  "name": "Code to Image",
+  "cat": "Developer",
+  "desc": "Turn code snippets into beautiful shareable images",
+  "icon": "💻",
+  "popular": true
+ },
+ {
+  "slug": "css-glassmorphism",
+  "name": "CSS Glassmorphism Generator",
+  "cat": "Developer",
+  "desc": "Frosted-glass CSS cards with live preview",
+  "icon": "🧊",
+  "popular": false
+ },
+ {
+  "slug": "css-clip-path",
+  "name": "CSS Clip-Path Generator",
+  "cat": "Developer",
+  "desc": "Create polygon clip-paths visually",
+  "icon": "✂️",
+  "popular": false
+ },
+ {
+  "slug": "css-loader-generator",
+  "name": "CSS Loader Generator",
+  "cat": "Developer",
+  "desc": "Copy-paste loading spinner CSS animations",
+  "icon": "⏳",
+  "popular": false
+ },
+ {
+  "slug": "color-mixer",
+  "name": "Colour Mixer",
+  "cat": "Developer",
+  "desc": "Mix two colours and get the exact result code",
+  "icon": "🎨",
+  "popular": false
+ },
+ {
+  "slug": "contrast-checker",
+  "name": "Contrast Checker",
+  "cat": "Developer",
+  "desc": "Check text/background contrast for accessibility",
+  "icon": "♿",
+  "popular": false
+ },
+ {
+  "slug": "meta-tag-generator",
+  "name": "Meta Tag Generator",
+  "cat": "Developer",
+  "desc": "SEO and social meta tags for your web page",
+  "icon": "🏷️",
+  "popular": false
+ },
+ {
+  "slug": "json-tree-viewer",
+  "name": "JSON Tree Viewer",
+  "cat": "Developer",
+  "desc": "Explore JSON as an expandable tree",
+  "icon": "🌳",
+  "popular": false
+ },
+ {
+  "slug": "logo-maker",
+  "name": "Logo Maker",
+  "cat": "Office & Business",
+  "desc": "Simple text logo maker with icons and colours",
+  "icon": "🎨",
+  "popular": true
+ },
+ {
+  "slug": "poster-maker",
+  "name": "Poster Maker",
+  "cat": "Office & Business",
+  "desc": "Design posters for events and offers",
+  "icon": "🪧",
+  "popular": false
+ },
+ {
+  "slug": "invitation-maker",
+  "name": "Invitation Maker",
+  "cat": "Office & Business",
+  "desc": "Birthday and event invitation cards",
+  "icon": "💌",
+  "popular": false
+ },
+ {
+  "slug": "certificate-maker",
+  "name": "Certificate Maker",
+  "cat": "Office & Business",
+  "desc": "Achievement and appreciation certificates",
+  "icon": "🏆",
+  "popular": false
  }
 ]

@@ -150,6 +150,82 @@ instagram-resizer|Instagram Photo Resizer|Social Media|Resize photos for Instagr
 youtube-thumbnail|YouTube Thumbnail Maker|Social Media|Create 1280x720 thumbnails with text|▶️|1
 profile-picture-resizer|Profile Picture Resizer|Social Media|Crop profile photos for LinkedIn, WhatsApp and more|👤|0
 og-image-generator|Open Graph Image Generator|Social Media|Create social share images for links|🔗|0
+protect-pdf|Protect PDF|PDF|Add a password to a PDF so only people with it can open it|🔒|1
+unlock-pdf|Unlock PDF|PDF|Remove the password from a PDF you know the password for|🔓|1
+compare-pdf|Compare PDF|PDF|Compare two PDFs page by page and spot differences|⚖️|0
+redact-pdf|Redact PDF|PDF|Black out sensitive areas of a PDF permanently|⬛|0
+flatten-pdf|Flatten PDF|PDF|Flatten form fields and annotations into the page|🫓|0
+pdf-header-footer|PDF Header & Footer|PDF|Add header and footer text to every PDF page|📰|0
+bates-numbering|Bates Numbering|PDF|Stamp Bates numbers on PDF pages for legal documents|🔢|0
+n-up-pdf|N-Up PDF|PDF|Print multiple PDF pages on one sheet|🔲|0
+split-pdf-by-size|Split PDF by Size|PDF|Split a large PDF into parts under a size limit|✂️|0
+alternate-mix-pdf|Alternate & Mix PDF|PDF|Interleave pages from two PDFs (odd/even scans)|🔀|0
+grayscale-pdf|Grayscale PDF|PDF|Convert a colour PDF to black and white|⬜|0
+html-to-pdf|HTML to PDF|PDF|Convert HTML code or a web page snippet to PDF|🌐|0
+scan-to-pdf|Scan to PDF|PDF|Use your camera to scan documents into a PDF|📷|1
+fill-pdf-form|Fill PDF Form|PDF|Fill in PDF form fields and download the result|📝|0
+meme-generator|Meme Generator|Image|Add top and bottom text to any image|😂|1
+chart-maker|Chart Maker|Image|Create bar, line and pie charts from your data|📊|1
+circle-crop|Circle Crop Image|Image|Crop a photo into a circle with transparency|⭕|0
+photo-censor|Photo Censor|Image|Blur or pixelate faces and sensitive areas|🕶️|0
+watermark-image|Watermark Image|Image|Add a text watermark to a photo|💧|0
+add-text-image|Add Text to Image|Image|Write styled text over any image|✍️|0
+gif-maker|GIF Maker|Image|Turn a set of images into an animated GIF|🎞️|1
+svg-to-png|SVG to PNG|Image|Convert SVG vector graphics to PNG at any size|🖼️|0
+image-to-base64|Image to Base64|Image|Convert an image to a Base64 data URI for code|🔡|0
+bulk-resize-images|Bulk Resize Images|Image|Resize or compress many images at once, download as ZIP|📦|1
+change-image-dpi|Change Image DPI|Image|Set image DPI to 200 or 300 for print and forms|📏|0
+screenshot-beautifier|Screenshot Beautifier|Image|Add gradient background, padding and shadow to screenshots|✨|0
+voice-recorder|Voice Recorder|Video & Audio|Record audio from your microphone and download it|🎙️|1
+screen-recorder|Screen Recorder|Video & Audio|Record your screen in the browser and download the video|🖥️|1
+audio-trimmer|Audio Trimmer|Video & Audio|Cut a section out of an audio file|✂️|0
+audio-converter|Audio Converter|Video & Audio|Convert audio between MP3, WAV and OGG|🔁|0
+volume-booster|Volume Booster|Video & Audio|Make a quiet audio file louder|🔊|0
+audio-speed-changer|Audio Speed Changer|Video & Audio|Speed up or slow down audio playback|⏩|0
+ringtone-maker|Ringtone Maker|Video & Audio|Cut any song into a phone ringtone|📱|0
+mp4-to-mp3|MP4 to MP3|Video & Audio|Extract MP3 audio from a video file|🎵|1
+trim-video|Trim Video|Video & Audio|Cut the start and end off a video|🎬|0
+mute-video|Mute Video|Video & Audio|Remove the audio track from a video|🔇|0
+speech-to-text|Speech to Text|Text|Dictate with your microphone and get typed text|🎤|1
+text-to-handwriting|Text to Handwriting|Text|Turn typed text into handwriting on notebook paper|✒️|1
+bionic-reading|Bionic Reading Converter|Text|Bold the first letters of words for faster reading|👁️|0
+fancy-font-generator|Fancy Font Generator|Text|Stylish Unicode fonts for bios and posts|𝓕|1
+text-repeater|Text Repeater|Text|Repeat text, words or emojis many times|🔁|0
+dictionary|Dictionary & Thesaurus|Text|Meanings, synonyms and pronunciation of English words|📖|0
+zip-maker|ZIP Maker|File Tools|Pack files into a ZIP archive|🗜️|1
+unzip-extractor|Unzip Extractor|File Tools|Open a ZIP file and download its contents|📂|1
+epub-to-pdf|EPUB to PDF|File Tools|Convert an EPUB ebook into a readable PDF|📚|0
+docx-to-txt|DOCX to TXT|File Tools|Extract plain text from a Word document|📄|0
+txt-to-docx|TXT to DOCX|File Tools|Turn plain text into a Word document|📄|0
+file-size-converter|File Size Converter|File Tools|Convert between bytes, KB, MB, GB and TB|💾|0
+scientific-calculator|Scientific Calculator|Calculators|Trig, log, powers, roots and constants|🧮|1
+mortgage-calculator|Mortgage Calculator|Calculators|Home loan payment, interest and amortisation|🏠|0
+income-tax-calculator|Income Tax Calculator|Calculators|Estimate Indian income tax, old vs new regime|🧾|1
+salary-calculator|Salary Calculator|Calculators|CTC to in-hand monthly salary estimate|💼|1
+percentage-change|Percentage Change Calculator|Calculators|Increase or decrease between two values|📈|0
+fraction-calculator|Fraction Calculator|Calculators|Add, subtract, multiply and simplify fractions|➗|0
+gpa-calculator|GPA Calculator|Calculators|Grade point average from subjects and credits|🎓|0
+grade-calculator|Grade Calculator|Calculators|Marks needed in the final exam for your target grade|🎓|0
+calendar-maker|Calendar Maker|Daily & Fun|Create a printable monthly calendar|📅|0
+habit-tracker|Habit Tracker|Daily & Fun|Track daily habits, saved in your browser|✅|0
+flashcard-maker|Flashcard Maker|Daily & Fun|Make study flashcards and flip through them|🃏|0
+typing-speed-test|Typing Speed Test|Daily & Fun|Measure your typing WPM and accuracy|⌨️|1
+mic-test|Microphone Test|Daily & Fun|Check your mic level before a call|🎙️|0
+webcam-test|Webcam Test|Daily & Fun|Preview your camera before a meeting|📷|0
+keyboard-test|Keyboard Test|Daily & Fun|Test every key on your keyboard|⌨️|0
+dead-pixel-test|Dead Pixel Test|Daily & Fun|Check your screen for dead or stuck pixels|🖥️|0
+code-to-image|Code to Image|Developer|Turn code snippets into beautiful shareable images|💻|1
+css-glassmorphism|CSS Glassmorphism Generator|Developer|Frosted-glass CSS cards with live preview|🧊|0
+css-clip-path|CSS Clip-Path Generator|Developer|Create polygon clip-paths visually|✂️|0
+css-loader-generator|CSS Loader Generator|Developer|Copy-paste loading spinner CSS animations|⏳|0
+color-mixer|Colour Mixer|Developer|Mix two colours and get the exact result code|🎨|0
+contrast-checker|Contrast Checker|Developer|Check text/background contrast for accessibility|♿|0
+meta-tag-generator|Meta Tag Generator|Developer|SEO and social meta tags for your web page|🏷️|0
+json-tree-viewer|JSON Tree Viewer|Developer|Explore JSON as an expandable tree|🌳|0
+logo-maker|Logo Maker|Office & Business|Simple text logo maker with icons and colours|🎨|1
+poster-maker|Poster Maker|Office & Business|Design posters for events and offers|🪧|0
+invitation-maker|Invitation Maker|Office & Business|Birthday and event invitation cards|💌|0
+certificate-maker|Certificate Maker|Office & Business|Achievement and appreciation certificates|🏆|0
 """.strip()
 
 tools = []
