@@ -1,0 +1,16 @@
+{
+  "name": "toolsforall",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ToolsForAll — 146 free online tools for everyone. Files processed in the browser.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node test/run-tests.mjs"
+  },
+  "devDependencies": {
+    "@noble/hashes": "^2.5.0",
+    "pdf-lib": "^1.17.1",
+    "piexifjs": "^1.0.6",
+    "playwright-core": "^1.49.0"
+  }
+}

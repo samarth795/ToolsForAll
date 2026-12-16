@@ -1,0 +1,1170 @@
+[
+ {
+  "slug": "merge-pdf",
+  "name": "Merge PDF",
+  "cat": "PDF",
+  "desc": "Combine multiple PDF files into one document",
+  "icon": "🧩",
+  "popular": true
+ },
+ {
+  "slug": "split-pdf",
+  "name": "Split PDF",
+  "cat": "PDF",
+  "desc": "Split a PDF into separate pages or page ranges",
+  "icon": "✂️",
+  "popular": true
+ },
+ {
+  "slug": "compress-pdf",
+  "name": "Compress PDF",
+  "cat": "PDF",
+  "desc": "Reduce PDF file size in your browser",
+  "icon": "🗜️",
+  "popular": true
+ },
+ {
+  "slug": "jpg-to-pdf",
+  "name": "JPG to PDF",
+  "cat": "PDF",
+  "desc": "Convert JPG and PNG images into a PDF",
+  "icon": "🖼️",
+  "popular": true
+ },
+ {
+  "slug": "pdf-to-jpg",
+  "name": "PDF to JPG",
+  "cat": "PDF",
+  "desc": "Convert PDF pages into JPG images",
+  "icon": "📄",
+  "popular": true
+ },
+ {
+  "slug": "pdf-to-text",
+  "name": "PDF to Text",
+  "cat": "PDF",
+  "desc": "Extract plain text from a PDF file",
+  "icon": "📝",
+  "popular": false
+ },
+ {
+  "slug": "pdf-to-markdown",
+  "name": "PDF to Markdown",
+  "cat": "PDF",
+  "desc": "Extract PDF text as Markdown",
+  "icon": "⬇️",
+  "popular": false
+ },
+ {
+  "slug": "rotate-pdf",
+  "name": "Rotate PDF",
+  "cat": "PDF",
+  "desc": "Rotate PDF pages 90, 180 or 270 degrees",
+  "icon": "🔄",
+  "popular": false
+ },
+ {
+  "slug": "delete-pdf-pages",
+  "name": "Delete PDF Pages",
+  "cat": "PDF",
+  "desc": "Remove unwanted pages from a PDF",
+  "icon": "🗑️",
+  "popular": false
+ },
+ {
+  "slug": "extract-pdf-pages",
+  "name": "Extract PDF Pages",
+  "cat": "PDF",
+  "desc": "Save selected pages as a new PDF",
+  "icon": "📑",
+  "popular": false
+ },
+ {
+  "slug": "rearrange-pdf",
+  "name": "Rearrange PDF Pages",
+  "cat": "PDF",
+  "desc": "Reorder pages in a PDF document",
+  "icon": "🔀",
+  "popular": false
+ },
+ {
+  "slug": "add-page-numbers",
+  "name": "Add Page Numbers",
+  "cat": "PDF",
+  "desc": "Add page numbers to every PDF page",
+  "icon": "🔢",
+  "popular": false
+ },
+ {
+  "slug": "add-watermark-pdf",
+  "name": "Add Watermark to PDF",
+  "cat": "PDF",
+  "desc": "Stamp text watermark across PDF pages",
+  "icon": "💧",
+  "popular": false
+ },
+ {
+  "slug": "extract-images-pdf",
+  "name": "Extract Images from PDF",
+  "cat": "PDF",
+  "desc": "Pull embedded images out of a PDF",
+  "icon": "🎞️",
+  "popular": false
+ },
+ {
+  "slug": "text-to-pdf",
+  "name": "Text to PDF",
+  "cat": "PDF",
+  "desc": "Turn plain text into a clean PDF",
+  "icon": "✍️",
+  "popular": false
+ },
+ {
+  "slug": "crop-pdf",
+  "name": "Crop PDF Pages",
+  "cat": "PDF",
+  "desc": "Trim margins from PDF pages",
+  "icon": "📐",
+  "popular": false
+ },
+ {
+  "slug": "sign-pdf",
+  "name": "Sign PDF",
+  "cat": "PDF",
+  "desc": "Draw your signature and place it on a PDF",
+  "icon": "🖊️",
+  "popular": false
+ },
+ {
+  "slug": "compress-image",
+  "name": "Compress Image",
+  "cat": "Image",
+  "desc": "Reduce image file size with quality control",
+  "icon": "🗜️",
+  "popular": true
+ },
+ {
+  "slug": "resize-image",
+  "name": "Resize Image",
+  "cat": "Image",
+  "desc": "Change image width and height in pixels",
+  "icon": "↔️",
+  "popular": true
+ },
+ {
+  "slug": "resize-image-kb",
+  "name": "Resize Image to Exact KB",
+  "cat": "Image",
+  "desc": "Compress an image to a target size like 20KB or 50KB",
+  "icon": "🎯",
+  "popular": true
+ },
+ {
+  "slug": "photo-resize-form",
+  "name": "Photo Resize for Forms",
+  "cat": "Image",
+  "desc": "Resize photo to exact KB and dimensions for exam and govt forms",
+  "icon": "🪪",
+  "popular": true
+ },
+ {
+  "slug": "signature-resize",
+  "name": "Signature Resize",
+  "cat": "Image",
+  "desc": "Resize signature image to exact KB for online forms",
+  "icon": "✒️",
+  "popular": true
+ },
+ {
+  "slug": "convert-image",
+  "name": "Image Converter",
+  "cat": "Image",
+  "desc": "Convert between PNG, JPG and WebP",
+  "icon": "🔁",
+  "popular": true
+ },
+ {
+  "slug": "heic-to-jpg",
+  "name": "HEIC to JPG",
+  "cat": "Image",
+  "desc": "Convert iPhone HEIC photos to JPG",
+  "icon": "🍎",
+  "popular": true
+ },
+ {
+  "slug": "crop-image",
+  "name": "Crop Image",
+  "cat": "Image",
+  "desc": "Crop an image to any area or aspect ratio",
+  "icon": "✂️",
+  "popular": false
+ },
+ {
+  "slug": "rotate-flip-image",
+  "name": "Rotate & Flip Image",
+  "cat": "Image",
+  "desc": "Rotate or mirror an image",
+  "icon": "🔄",
+  "popular": false
+ },
+ {
+  "slug": "black-and-white",
+  "name": "Black & White Photo",
+  "cat": "Image",
+  "desc": "Convert a photo to grayscale",
+  "icon": "⬛",
+  "popular": false
+ },
+ {
+  "slug": "invert-colors",
+  "name": "Invert Image Colors",
+  "cat": "Image",
+  "desc": "Create a negative of your image",
+  "icon": "🌗",
+  "popular": false
+ },
+ {
+  "slug": "pixelate-image",
+  "name": "Pixelate Image",
+  "cat": "Image",
+  "desc": "Blur faces or areas with pixelation",
+  "icon": "🧱",
+  "popular": false
+ },
+ {
+  "slug": "blur-image",
+  "name": "Blur Image",
+  "cat": "Image",
+  "desc": "Apply adjustable blur to an image",
+  "icon": "🌫️",
+  "popular": false
+ },
+ {
+  "slug": "sharpen-image",
+  "name": "Sharpen Image",
+  "cat": "Image",
+  "desc": "Make a soft image look crisper",
+  "icon": "🔍",
+  "popular": false
+ },
+ {
+  "slug": "add-border-image",
+  "name": "Add Border to Image",
+  "cat": "Image",
+  "desc": "Add a coloured frame around an image",
+  "icon": "🖼️",
+  "popular": false
+ },
+ {
+  "slug": "rounded-corners",
+  "name": "Rounded Corners",
+  "cat": "Image",
+  "desc": "Round the corners of an image with transparency",
+  "icon": "⭕",
+  "popular": false
+ },
+ {
+  "slug": "join-images",
+  "name": "Join Images",
+  "cat": "Image",
+  "desc": "Stitch images side by side or stacked",
+  "icon": "🧵",
+  "popular": false
+ },
+ {
+  "slug": "split-image",
+  "name": "Split Image",
+  "cat": "Image",
+  "desc": "Cut an image into grid pieces",
+  "icon": "🍰",
+  "popular": false
+ },
+ {
+  "slug": "collage-maker",
+  "name": "Photo Collage Maker",
+  "cat": "Image",
+  "desc": "Combine photos into a collage grid",
+  "icon": "🎨",
+  "popular": false
+ },
+ {
+  "slug": "passport-photo",
+  "name": "Passport Photo Maker",
+  "cat": "Image",
+  "desc": "Make passport-size photos on a printable sheet",
+  "icon": "📸",
+  "popular": true
+ },
+ {
+  "slug": "favicon-generator",
+  "name": "Favicon Generator",
+  "cat": "Image",
+  "desc": "Create favicon PNGs and ICO from an image",
+  "icon": "⭐",
+  "popular": false
+ },
+ {
+  "slug": "image-size-checker",
+  "name": "Image Size Checker",
+  "cat": "Image",
+  "desc": "Check image dimensions, format and file size",
+  "icon": "📏",
+  "popular": false
+ },
+ {
+  "slug": "image-to-text-ocr",
+  "name": "Image to Text (OCR)",
+  "cat": "Image",
+  "desc": "Extract text from an image using OCR in your browser",
+  "icon": "🔠",
+  "popular": true
+ },
+ {
+  "slug": "upscale-image",
+  "name": "Upscale Image",
+  "cat": "Image",
+  "desc": "Enlarge an image to 2x or 4x size",
+  "icon": "🔎",
+  "popular": false
+ },
+ {
+  "slug": "color-palette-extractor",
+  "name": "Colour Palette Extractor",
+  "cat": "Image",
+  "desc": "Extract dominant colours from an image",
+  "icon": "🎨",
+  "popular": false
+ },
+ {
+  "slug": "color-picker-image",
+  "name": "Colour Picker from Image",
+  "cat": "Image",
+  "desc": "Pick exact colour codes from any image",
+  "icon": "💧",
+  "popular": false
+ },
+ {
+  "slug": "exif-viewer",
+  "name": "Image Metadata (EXIF) Viewer",
+  "cat": "Metadata & Privacy",
+  "desc": "See camera, date, settings and GPS hidden in a photo",
+  "icon": "🔎",
+  "popular": true
+ },
+ {
+  "slug": "exif-remover",
+  "name": "Remove Image Metadata",
+  "cat": "Metadata & Privacy",
+  "desc": "Strip EXIF and GPS location data from a photo",
+  "icon": "🧹",
+  "popular": true
+ },
+ {
+  "slug": "edit-image-metadata",
+  "name": "Edit Image Metadata",
+  "cat": "Metadata & Privacy",
+  "desc": "View and edit EXIF tags of a JPG photo",
+  "icon": "✏️",
+  "popular": false
+ },
+ {
+  "slug": "gps-from-photo",
+  "name": "GPS Location from Photo",
+  "cat": "Metadata & Privacy",
+  "desc": "Find where a photo was taken from its GPS data",
+  "icon": "📍",
+  "popular": false
+ },
+ {
+  "slug": "pdf-metadata",
+  "name": "PDF Metadata Viewer",
+  "cat": "Metadata & Privacy",
+  "desc": "See title, author and creator stored in a PDF",
+  "icon": "📄",
+  "popular": false
+ },
+ {
+  "slug": "pdf-metadata-editor",
+  "name": "PDF Metadata Editor & Remover",
+  "cat": "Metadata & Privacy",
+  "desc": "Edit or remove title, author and other PDF metadata",
+  "icon": "🧹",
+  "popular": false
+ },
+ {
+  "slug": "file-checksum",
+  "name": "File Checksum Verifier",
+  "cat": "Metadata & Privacy",
+  "desc": "Compute SHA-256 and SHA-1 hash of any file",
+  "icon": "🔐",
+  "popular": false
+ },
+ {
+  "slug": "word-counter",
+  "name": "Word Counter",
+  "cat": "Text",
+  "desc": "Count words, characters, sentences and reading time",
+  "icon": "🔢",
+  "popular": true
+ },
+ {
+  "slug": "case-converter",
+  "name": "Case Converter",
+  "cat": "Text",
+  "desc": "Convert text to UPPER, lower, Title, camelCase and more",
+  "icon": "Aa",
+  "popular": true
+ },
+ {
+  "slug": "remove-duplicate-lines",
+  "name": "Remove Duplicate Lines",
+  "cat": "Text",
+  "desc": "Delete repeated lines from a list",
+  "icon": "🧹",
+  "popular": false
+ },
+ {
+  "slug": "sort-lines",
+  "name": "Sort Lines",
+  "cat": "Text",
+  "desc": "Sort lines A-Z, Z-A or by length",
+  "icon": "↕️",
+  "popular": false
+ },
+ {
+  "slug": "remove-extra-spaces",
+  "name": "Remove Extra Spaces",
+  "cat": "Text",
+  "desc": "Clean up double spaces and blank lines",
+  "icon": "␣",
+  "popular": false
+ },
+ {
+  "slug": "find-and-replace",
+  "name": "Find & Replace",
+  "cat": "Text",
+  "desc": "Replace words or patterns in text",
+  "icon": "🔍",
+  "popular": false
+ },
+ {
+  "slug": "text-diff",
+  "name": "Text Difference Checker",
+  "cat": "Text",
+  "desc": "Compare two texts and highlight differences",
+  "icon": "⚖️",
+  "popular": false
+ },
+ {
+  "slug": "lorem-ipsum",
+  "name": "Lorem Ipsum Generator",
+  "cat": "Text",
+  "desc": "Generate placeholder text for designs",
+  "icon": "📜",
+  "popular": false
+ },
+ {
+  "slug": "slug-generator",
+  "name": "Slug Generator",
+  "cat": "Text",
+  "desc": "Create clean URL slugs from titles",
+  "icon": "🔗",
+  "popular": false
+ },
+ {
+  "slug": "reverse-text",
+  "name": "Reverse Text",
+  "cat": "Text",
+  "desc": "Reverse characters, words or lines",
+  "icon": "↩️",
+  "popular": false
+ },
+ {
+  "slug": "remove-line-breaks",
+  "name": "Remove Line Breaks",
+  "cat": "Text",
+  "desc": "Join broken lines into paragraphs",
+  "icon": "↵",
+  "popular": false
+ },
+ {
+  "slug": "text-to-speech",
+  "name": "Text to Speech",
+  "cat": "Text",
+  "desc": "Listen to any text read aloud in your browser",
+  "icon": "🔊",
+  "popular": false
+ },
+ {
+  "slug": "extract-emails-urls",
+  "name": "Extract Emails & URLs",
+  "cat": "Text",
+  "desc": "Pull all emails and links out of text",
+  "icon": "📧",
+  "popular": false
+ },
+ {
+  "slug": "json-formatter",
+  "name": "JSON Formatter & Validator",
+  "cat": "Developer",
+  "desc": "Format, validate and minify JSON",
+  "icon": "{ }",
+  "popular": true
+ },
+ {
+  "slug": "json-to-csv",
+  "name": "JSON to CSV",
+  "cat": "Developer",
+  "desc": "Convert JSON arrays to CSV",
+  "icon": "⇄",
+  "popular": false
+ },
+ {
+  "slug": "csv-to-json",
+  "name": "CSV to JSON",
+  "cat": "Developer",
+  "desc": "Convert CSV data to JSON",
+  "icon": "⇄",
+  "popular": false
+ },
+ {
+  "slug": "xml-formatter",
+  "name": "XML Formatter",
+  "cat": "Developer",
+  "desc": "Format and validate XML",
+  "icon": "🏷️",
+  "popular": false
+ },
+ {
+  "slug": "sql-formatter",
+  "name": "SQL Formatter",
+  "cat": "Developer",
+  "desc": "Beautify SQL queries",
+  "icon": "🗄️",
+  "popular": false
+ },
+ {
+  "slug": "base64",
+  "name": "Base64 Encode / Decode",
+  "cat": "Developer",
+  "desc": "Encode or decode Base64 text and files",
+  "icon": "🔡",
+  "popular": true
+ },
+ {
+  "slug": "url-encode",
+  "name": "URL Encode / Decode",
+  "cat": "Developer",
+  "desc": "Percent-encode or decode URLs",
+  "icon": "🔗",
+  "popular": false
+ },
+ {
+  "slug": "jwt-decoder",
+  "name": "JWT Decoder",
+  "cat": "Developer",
+  "desc": "Decode JSON Web Token header and payload",
+  "icon": "🎫",
+  "popular": true
+ },
+ {
+  "slug": "uuid-generator",
+  "name": "UUID Generator",
+  "cat": "Developer",
+  "desc": "Generate random UUID v4 values",
+  "icon": "🆔",
+  "popular": false
+ },
+ {
+  "slug": "hash-generator",
+  "name": "Hash Generator",
+  "cat": "Developer",
+  "desc": "MD5-style SHA-1, SHA-256 and SHA-512 hashes of text",
+  "icon": "#️⃣",
+  "popular": false
+ },
+ {
+  "slug": "regex-tester",
+  "name": "Regex Tester",
+  "cat": "Developer",
+  "desc": "Test regular expressions with live matches",
+  "icon": "🧪",
+  "popular": true
+ },
+ {
+  "slug": "hex-rgb",
+  "name": "HEX to RGB Converter",
+  "cat": "Developer",
+  "desc": "Convert colour codes between HEX, RGB and HSL",
+  "icon": "🎨",
+  "popular": false
+ },
+ {
+  "slug": "css-minifier",
+  "name": "CSS Minifier",
+  "cat": "Developer",
+  "desc": "Minify CSS to reduce file size",
+  "icon": "🎨",
+  "popular": false
+ },
+ {
+  "slug": "js-minifier",
+  "name": "JavaScript Minifier",
+  "cat": "Developer",
+  "desc": "Minify JavaScript code safely",
+  "icon": "📜",
+  "popular": false
+ },
+ {
+  "slug": "html-formatter",
+  "name": "HTML Formatter",
+  "cat": "Developer",
+  "desc": "Beautify messy HTML markup",
+  "icon": "🌐",
+  "popular": false
+ },
+ {
+  "slug": "cron-generator",
+  "name": "Cron Expression Generator",
+  "cat": "Developer",
+  "desc": "Build cron schedules with plain-English preview",
+  "icon": "⏰",
+  "popular": false
+ },
+ {
+  "slug": "timestamp-converter",
+  "name": "Unix Timestamp Converter",
+  "cat": "Developer",
+  "desc": "Convert epoch timestamps to dates and back",
+  "icon": "🕐",
+  "popular": false
+ },
+ {
+  "slug": "markdown-to-html",
+  "name": "Markdown to HTML",
+  "cat": "Developer",
+  "desc": "Convert Markdown to HTML with live preview",
+  "icon": "⬇️",
+  "popular": false
+ },
+ {
+  "slug": "color-shades",
+  "name": "Colour Shades Generator",
+  "cat": "Developer",
+  "desc": "Generate tints and shades of any colour",
+  "icon": "🌈",
+  "popular": false
+ },
+ {
+  "slug": "gradient-generator",
+  "name": "CSS Gradient Generator",
+  "cat": "Developer",
+  "desc": "Create CSS gradients visually",
+  "icon": "🌈",
+  "popular": false
+ },
+ {
+  "slug": "box-shadow-generator",
+  "name": "Box Shadow Generator",
+  "cat": "Developer",
+  "desc": "Design CSS box-shadows with sliders",
+  "icon": "⬛",
+  "popular": false
+ },
+ {
+  "slug": "html-entities",
+  "name": "HTML Entities Encoder",
+  "cat": "Developer",
+  "desc": "Encode special characters as HTML entities",
+  "icon": "&amp;",
+  "popular": false
+ },
+ {
+  "slug": "csv-to-excel",
+  "name": "CSV to Excel",
+  "cat": "Excel & Data",
+  "desc": "Convert CSV files to Excel .xlsx",
+  "icon": "📗",
+  "popular": true
+ },
+ {
+  "slug": "excel-to-csv",
+  "name": "Excel to CSV",
+  "cat": "Excel & Data",
+  "desc": "Convert Excel sheets to CSV",
+  "icon": "📗",
+  "popular": false
+ },
+ {
+  "slug": "merge-csv",
+  "name": "Merge CSV Files",
+  "cat": "Excel & Data",
+  "desc": "Combine multiple CSV files into one",
+  "icon": "🧩",
+  "popular": false
+ },
+ {
+  "slug": "split-csv",
+  "name": "Split CSV",
+  "cat": "Excel & Data",
+  "desc": "Split a big CSV into smaller files",
+  "icon": "✂️",
+  "popular": false
+ },
+ {
+  "slug": "csv-remove-duplicates",
+  "name": "Remove Duplicates from CSV",
+  "cat": "Excel & Data",
+  "desc": "Delete duplicate rows in CSV data",
+  "icon": "🧹",
+  "popular": false
+ },
+ {
+  "slug": "csv-viewer",
+  "name": "CSV Viewer & Editor",
+  "cat": "Excel & Data",
+  "desc": "View and edit CSV as a table",
+  "icon": "📊",
+  "popular": false
+ },
+ {
+  "slug": "excel-to-json",
+  "name": "Excel to JSON",
+  "cat": "Excel & Data",
+  "desc": "Convert Excel sheets to JSON",
+  "icon": "📗",
+  "popular": false
+ },
+ {
+  "slug": "json-to-excel",
+  "name": "JSON to Excel",
+  "cat": "Excel & Data",
+  "desc": "Convert JSON data to an Excel file",
+  "icon": "📗",
+  "popular": false
+ },
+ {
+  "slug": "resume-builder",
+  "name": "Resume Builder",
+  "cat": "Office & Business",
+  "desc": "Build a clean resume and download it as PDF",
+  "icon": "📄",
+  "popular": true
+ },
+ {
+  "slug": "invoice-generator",
+  "name": "Invoice Generator",
+  "cat": "Office & Business",
+  "desc": "Create GST-ready invoices and download as PDF",
+  "icon": "🧾",
+  "popular": true
+ },
+ {
+  "slug": "rent-receipt",
+  "name": "Rent Receipt Generator",
+  "cat": "Office & Business",
+  "desc": "Generate rent receipts for HRA claims",
+  "icon": "🏠",
+  "popular": true
+ },
+ {
+  "slug": "salary-slip",
+  "name": "Salary Slip Generator",
+  "cat": "Office & Business",
+  "desc": "Create monthly salary slips as PDF",
+  "icon": "💼",
+  "popular": false
+ },
+ {
+  "slug": "quotation-maker",
+  "name": "Quotation Maker",
+  "cat": "Office & Business",
+  "desc": "Make price quotations for clients",
+  "icon": "💬",
+  "popular": false
+ },
+ {
+  "slug": "visiting-card",
+  "name": "Visiting Card Maker",
+  "cat": "Office & Business",
+  "desc": "Design a simple visiting/business card",
+  "icon": "💳",
+  "popular": false
+ },
+ {
+  "slug": "cover-letter",
+  "name": "Cover Letter Maker",
+  "cat": "Office & Business",
+  "desc": "Write a job cover letter from a template",
+  "icon": "✉️",
+  "popular": false
+ },
+ {
+  "slug": "gst-calculator",
+  "name": "GST Calculator",
+  "cat": "Office & Business",
+  "desc": "Add or remove GST from any amount",
+  "icon": "🧾",
+  "popular": true
+ },
+ {
+  "slug": "amount-in-words",
+  "name": "Amount in Words",
+  "cat": "Office & Business",
+  "desc": "Convert numbers to English words (Indian system)",
+  "icon": "🔤",
+  "popular": false
+ },
+ {
+  "slug": "gst-validator",
+  "name": "GST Number Validator",
+  "cat": "Office & Business",
+  "desc": "Validate GSTIN format and checksum",
+  "icon": "✅",
+  "popular": false
+ },
+ {
+  "slug": "pan-validator",
+  "name": "PAN Format Validator",
+  "cat": "Office & Business",
+  "desc": "Check PAN card number format",
+  "icon": "🪪",
+  "popular": false
+ },
+ {
+  "slug": "percentage-calculator",
+  "name": "Percentage Calculator",
+  "cat": "Calculators",
+  "desc": "Percentage of, increase, decrease and difference",
+  "icon": "%",
+  "popular": true
+ },
+ {
+  "slug": "age-calculator",
+  "name": "Age Calculator",
+  "cat": "Calculators",
+  "desc": "Exact age in years, months and days",
+  "icon": "🎂",
+  "popular": true
+ },
+ {
+  "slug": "date-difference",
+  "name": "Date Difference Calculator",
+  "cat": "Calculators",
+  "desc": "Days between two dates",
+  "icon": "📅",
+  "popular": false
+ },
+ {
+  "slug": "working-days",
+  "name": "Working Days Calculator",
+  "cat": "Calculators",
+  "desc": "Count business days between dates",
+  "icon": "💼",
+  "popular": false
+ },
+ {
+  "slug": "discount-calculator",
+  "name": "Discount Calculator",
+  "cat": "Calculators",
+  "desc": "Sale price and savings from discount percent",
+  "icon": "🏷️",
+  "popular": false
+ },
+ {
+  "slug": "emi-calculator",
+  "name": "EMI Calculator",
+  "cat": "Calculators",
+  "desc": "Loan EMI, total interest and repayment",
+  "icon": "🏦",
+  "popular": true
+ },
+ {
+  "slug": "sip-calculator",
+  "name": "SIP Calculator",
+  "cat": "Calculators",
+  "desc": "Mutual fund SIP returns estimator",
+  "icon": "📈",
+  "popular": true
+ },
+ {
+  "slug": "compound-interest",
+  "name": "Compound Interest Calculator",
+  "cat": "Calculators",
+  "desc": "Growth of savings with compound interest",
+  "icon": "📈",
+  "popular": false
+ },
+ {
+  "slug": "unit-converter",
+  "name": "Unit Converter",
+  "cat": "Calculators",
+  "desc": "Length, weight, temperature, data and more",
+  "icon": "📏",
+  "popular": true
+ },
+ {
+  "slug": "currency-converter",
+  "name": "Currency Converter",
+  "cat": "Calculators",
+  "desc": "Convert currencies with live ECB reference rates",
+  "icon": "💱",
+  "popular": true
+ },
+ {
+  "slug": "bmi-calculator",
+  "name": "BMI Calculator",
+  "cat": "Calculators",
+  "desc": "Body mass index and healthy range",
+  "icon": "⚖️",
+  "popular": false
+ },
+ {
+  "slug": "calorie-calculator",
+  "name": "Calorie / BMR Calculator",
+  "cat": "Calculators",
+  "desc": "Daily calorie needs by activity level",
+  "icon": "🔥",
+  "popular": false
+ },
+ {
+  "slug": "bill-splitter",
+  "name": "Bill Splitter",
+  "cat": "Calculators",
+  "desc": "Split a bill fairly among friends",
+  "icon": "🧾",
+  "popular": false
+ },
+ {
+  "slug": "tip-calculator",
+  "name": "Tip Calculator",
+  "cat": "Calculators",
+  "desc": "Tip amount and per-person total",
+  "icon": "🪙",
+  "popular": false
+ },
+ {
+  "slug": "cgpa-calculator",
+  "name": "CGPA / Percentage Calculator",
+  "cat": "Calculators",
+  "desc": "Convert CGPA to percentage and back",
+  "icon": "🎓",
+  "popular": true
+ },
+ {
+  "slug": "attendance-calculator",
+  "name": "Attendance Calculator",
+  "cat": "Calculators",
+  "desc": "Classes needed to reach target attendance",
+  "icon": "🎓",
+  "popular": false
+ },
+ {
+  "slug": "qr-generator",
+  "name": "QR Code Generator",
+  "cat": "Generators",
+  "desc": "Create QR codes for text and links",
+  "icon": "🔳",
+  "popular": true
+ },
+ {
+  "slug": "wifi-qr",
+  "name": "Wi-Fi QR Generator",
+  "cat": "Generators",
+  "desc": "QR code guests scan to join your Wi-Fi",
+  "icon": "📶",
+  "popular": false
+ },
+ {
+  "slug": "upi-qr",
+  "name": "UPI Payment QR Generator",
+  "cat": "Generators",
+  "desc": "Create a UPI payment QR code",
+  "icon": "💸",
+  "popular": true
+ },
+ {
+  "slug": "barcode-generator",
+  "name": "Barcode Generator",
+  "cat": "Generators",
+  "desc": "Generate CODE128, EAN and other barcodes",
+  "icon": "🏷️",
+  "popular": false
+ },
+ {
+  "slug": "password-generator",
+  "name": "Password Generator",
+  "cat": "Generators",
+  "desc": "Strong random passwords with options",
+  "icon": "🔑",
+  "popular": true
+ },
+ {
+  "slug": "password-strength",
+  "name": "Password Strength Checker",
+  "cat": "Generators",
+  "desc": "Check how strong a password is",
+  "icon": "🛡️",
+  "popular": false
+ },
+ {
+  "slug": "username-generator",
+  "name": "Username Generator",
+  "cat": "Generators",
+  "desc": "Creative username ideas",
+  "icon": "👤",
+  "popular": false
+ },
+ {
+  "slug": "fake-data",
+  "name": "Fake Data Generator",
+  "cat": "Generators",
+  "desc": "Dummy names, emails and addresses for testing",
+  "icon": "🎭",
+  "popular": false
+ },
+ {
+  "slug": "hashtag-generator",
+  "name": "Hashtag Generator",
+  "cat": "Generators",
+  "desc": "Hashtags for Instagram and social posts",
+  "icon": "#️⃣",
+  "popular": false
+ },
+ {
+  "slug": "color-palette",
+  "name": "Colour Palette Generator",
+  "cat": "Generators",
+  "desc": "Random harmonious colour palettes",
+  "icon": "🎨",
+  "popular": false
+ },
+ {
+  "slug": "pomodoro",
+  "name": "Pomodoro Timer",
+  "cat": "Daily & Fun",
+  "desc": "25-minute focus timer with breaks",
+  "icon": "🍅",
+  "popular": true
+ },
+ {
+  "slug": "stopwatch",
+  "name": "Stopwatch",
+  "cat": "Daily & Fun",
+  "desc": "Stopwatch with lap times",
+  "icon": "⏱️",
+  "popular": false
+ },
+ {
+  "slug": "countdown-timer",
+  "name": "Countdown Timer",
+  "cat": "Daily & Fun",
+  "desc": "Set a timer with alarm sound",
+  "icon": "⏲️",
+  "popular": false
+ },
+ {
+  "slug": "todo-list",
+  "name": "To-Do List",
+  "cat": "Daily & Fun",
+  "desc": "Simple task list saved in your browser",
+  "icon": "✅",
+  "popular": false
+ },
+ {
+  "slug": "notepad",
+  "name": "Online Notepad",
+  "cat": "Daily & Fun",
+  "desc": "Notes saved automatically in your browser",
+  "icon": "🗒️",
+  "popular": false
+ },
+ {
+  "slug": "timezone-converter",
+  "name": "Time Zone Converter",
+  "cat": "Daily & Fun",
+  "desc": "Convert meeting times across time zones",
+  "icon": "🌍",
+  "popular": true
+ },
+ {
+  "slug": "world-clock",
+  "name": "World Clock",
+  "cat": "Daily & Fun",
+  "desc": "Current time in major cities",
+  "icon": "🌐",
+  "popular": false
+ },
+ {
+  "slug": "spin-wheel",
+  "name": "Spin the Wheel",
+  "cat": "Daily & Fun",
+  "desc": "Random picker wheel for names and choices",
+  "icon": "🎡",
+  "popular": false
+ },
+ {
+  "slug": "coin-flip",
+  "name": "Coin Flip",
+  "cat": "Daily & Fun",
+  "desc": "Heads or tails, instantly",
+  "icon": "🪙",
+  "popular": false
+ },
+ {
+  "slug": "dice-roller",
+  "name": "Dice Roller",
+  "cat": "Daily & Fun",
+  "desc": "Roll one or more dice",
+  "icon": "🎲",
+  "popular": false
+ },
+ {
+  "slug": "team-generator",
+  "name": "Random Team Generator",
+  "cat": "Daily & Fun",
+  "desc": "Split names into random teams",
+  "icon": "👥",
+  "popular": false
+ },
+ {
+  "slug": "random-number",
+  "name": "Random Number Generator",
+  "cat": "Daily & Fun",
+  "desc": "Random numbers in any range",
+  "icon": "🎰",
+  "popular": false
+ },
+ {
+  "slug": "instagram-resizer",
+  "name": "Instagram Photo Resizer",
+  "cat": "Social Media",
+  "desc": "Resize photos for Instagram post, story and reel",
+  "icon": "📷",
+  "popular": true
+ },
+ {
+  "slug": "youtube-thumbnail",
+  "name": "YouTube Thumbnail Maker",
+  "cat": "Social Media",
+  "desc": "Create 1280x720 thumbnails with text",
+  "icon": "▶️",
+  "popular": true
+ },
+ {
+  "slug": "profile-picture-resizer",
+  "name": "Profile Picture Resizer",
+  "cat": "Social Media",
+  "desc": "Crop profile photos for LinkedIn, WhatsApp and more",
+  "icon": "👤",
+  "popular": false
+ },
+ {
+  "slug": "og-image-generator",
+  "name": "Open Graph Image Generator",
+  "cat": "Social Media",
+  "desc": "Create social share images for links",
+  "icon": "🔗",
+  "popular": false
+ }
+]
