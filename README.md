@@ -80,3 +80,6 @@ image, video/audio, text, file, calculator, daily, developer and office
 tools, all browser-only, plus animated/shiny motion and coffee support.
 
 Made by [Samarth Kapadia](https://www.linkedin.com/in/samarth-kapadia-811807327/).
+
+
+Cloudflare Web Analytics counts page views only (no cookies/personal data, never file contents); visible only to Samarth in the Cloudflare dashboard.

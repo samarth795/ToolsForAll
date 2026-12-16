@@ -2330,6 +2330,14 @@ export default {
     headers.set("x-content-type-options", "nosniff");
     headers.set("referrer-policy", "strict-origin-when-cross-origin");
     if (url.pathname.startsWith("/assets/")) headers.set("cache-control", "public, max-age=3600");
-    return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+    const out = new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+    // Cloudflare Web Analytics (privacy-first, no cookies): page views only,
+    // visible only to Samarth in the Cloudflare dashboard. Never file contents.
+    if ((headers.get("content-type") || "").includes("text/html")) {
+      return new HTMLRewriter()
+        .on("body", { element(el) { el.append('<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{\"token\": \"a2ff01fbe4a74c01ab2069f413665f75\"}"></script>', { html: true }); } })
+        .transform(out);
+    }
+    return out;
   },
 };
