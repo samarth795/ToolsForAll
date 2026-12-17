@@ -283,6 +283,54 @@ hand-gesture-detector|Hand Gesture Detector|Daily & Fun|Detect hand gestures liv
 air-piano|Air Piano|Daily & Fun|Play piano notes by moving your hand in front of the camera|🎹|0
 face-filter-camera|Face Filter Camera|Daily & Fun|Fun glasses, hat and moustache filters with your camera|🤳|0
 motion-detector-camera|Motion Detector Camera|Daily & Fun|Detect movement with your camera, fully private and local|📹|0
+hand-fruit-ninja|Hand Fruit Ninja|Daily & Fun|Slice flying fruit with your hand in front of the camera|🍉|1
+bubble-pop|Bubble Pop Game|Daily & Fun|Pop bubbles by touching them in the air with your finger|🫧|1
+air-drum-kit|Air Drum Kit|Daily & Fun|Play a drum kit in the air with hand tracking|🥁|1
+gesture-dj|Gesture DJ|Daily & Fun|Control music effects with your hand height and position|🎧|0
+virtual-try-on|Virtual Try-On|Daily & Fun|Try glasses, hats and masks that follow your face|🕶️|1
+smile-photo-booth|Smile Photo Booth|Daily & Fun|Camera auto-clicks your photo when you smile|😄|0
+sign-language-alphabet|Sign Language Alphabet|Daily & Fun|Show hand signs and see the ASL letter, with practice mode|🤟|0
+posture-corrector|Posture Corrector|Daily & Fun|Camera warns you when you slouch at your desk|🧍|1
+pushup-squat-counter|Push-up & Squat Counter|Daily & Fun|Count your reps automatically with body tracking|💪|0
+shape-painter-3d|3D Shape Painter|Daily & Fun|Create and rotate 3D-style shapes with your hand|🧊|0
+loan-amortization-schedule|Loan Amortization Schedule|Calculators|Full month-by-month loan repayment table with CSV download|📉|0
+time-duration-calculator|Time Duration Calculator|Calculators|Duration between two times, add or subtract time|⏱️|0
+meeting-cost-calculator|Meeting Cost Calculator|Office & Business|See what a meeting really costs your team|💸|0
+rent-vs-buy-calculator|Rent vs Buy Calculator|Calculators|Compare renting vs buying a home over the years|🏠|0
+credit-card-payoff-calculator|Credit Card Payoff Calculator|Calculators|Months and interest to clear your card balance|💳|0
+roman-numeral-converter|Roman Numeral Converter|Generators|Convert numbers to Roman numerals and back|🏛️|0
+contact-card-qr|Contact Card QR Maker|Generators|Make a vCard QR code people can scan to save your contact|📇|0
+qr-code-scanner|QR Code Scanner|Developer|Scan a QR code from an image, fully on your device|📷|1
+barcode-scanner|Barcode Scanner|Developer|Decode a barcode from an image in your browser|🏷️|0
+html-to-markdown|HTML to Markdown|Developer|Convert HTML code to clean Markdown text|🔁|0
+subnet-calculator|Subnet Calculator|Developer|IPv4 subnet, network, broadcast and host range calculator|🌐|0
+file-hash-compare|File Hash Compare|Metadata & Privacy|Check if two files are identical with SHA-256 hashes|🔐|0
+image-metadata-batch-cleaner|Batch Photo Metadata Cleaner|Metadata & Privacy|Strip EXIF location data from many photos at once|🧹|0
+whatsapp-chat-analyzer|WhatsApp Chat Analyzer|Text|Analyze an exported WhatsApp chat locally, counts only|💬|1
+pdf-word-counter|PDF Word Counter|PDF|Count words, characters and reading time in a PDF|🔢|0
+image-to-ascii-art|Image to ASCII Art|Image|Turn a photo into ASCII art text|🎞️|0
+rock-paper-scissors|Rock Paper Scissors vs Computer|Daily & Fun|Play with hand gestures against the computer|✊|1
+dont-smile-challenge|Don't Smile Challenge|Daily & Fun|How long can you keep a straight face on camera|😐|0
+emoji-mimic-challenge|Emoji Mimic Challenge|Daily & Fun|Copy the emoji face and get scored by your camera|🤪|0
+flappy-face|Flappy Face Game|Daily & Fun|Blink or open your mouth to flap through pipes|🐤|0
+face-shape-finder|Face Shape Finder|Daily & Fun|Find your face shape and hairstyle tips with camera|💇|0
+finger-math-kids|Finger Math for Kids|Daily & Fun|Answer maths questions by showing fingers to camera|🖐️|0
+neon-skeleton-trails|Neon Skeleton & Light Trails|Daily & Fun|Glowing skeleton and fingertip light trails on camera|🌈|1
+match-the-pose|Match the Pose Game|Daily & Fun|Copy the target pose and get a match score|🧘|0
+study-focus-tracker|Study Focus Tracker|Daily & Fun|Camera tracks focus time and distractions while studying|📚|0
+festival-poster-maker|Festival Poster & DP Maker|Office & Business|Make festival greeting posters and profile DPs|🪔|1
+marriage-biodata-maker|Marriage Biodata Maker|Office & Business|Create an elegant marriage biodata with photo|💍|1
+whatsapp-sticker-maker|WhatsApp Sticker Maker|Social Media|Turn a photo into a 512x512 WhatsApp sticker|🏷️|1
+linkedin-carousel-maker|LinkedIn Carousel Maker|Social Media|Design multi-slide LinkedIn carousel posts|🎠|0
+youtube-thumbnail-maker|YouTube Thumbnail Maker|Social Media|Make bold 1280x720 YouTube thumbnails|▶️|0
+photo-to-cartoon|Photo to Cartoon|Image|Turn a photo into a cartoon-style image|🎨|0
+name-picker|Random Name Picker|Daily & Fun|Pick a random winner from a list of names|🎲|0
+photo-jigsaw-puzzle|Photo Jigsaw Puzzle|Daily & Fun|Turn your photo into a playable jigsaw puzzle|🧩|0
+excel-compare-sheets|Excel Compare Two Sheets|Excel & Data|Compare two Excel or CSV files and see differences|🔍|0
+kruti-dev-to-unicode|Kruti Dev to Unicode Converter|Text|Convert Kruti Dev Hindi typing to Unicode and back|अ|1
+aadhaar-mask-maker|Aadhaar Mask & Print Maker|Metadata & Privacy|Mask first 8 Aadhaar digits locally before sharing|🪪|1
+know-me-quiz-maker|Know-Me Quiz Maker|Daily & Fun|Make a quiz about yourself and share it by link|❓|0
+hindi-typing-test|Hindi Typing Test|Daily & Fun|Test your Devanagari Hindi typing speed|⌨️|0
 """.strip()
 
 tools = []

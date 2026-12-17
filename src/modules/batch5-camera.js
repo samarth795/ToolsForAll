@@ -77,6 +77,39 @@
     "#a78bfa", "#fb923c", "#f87171", "#ffffff"];
   var COLOR_NAMES = ["Cyan", "Pink", "Yellow", "Green",
     "Violet", "Orange", "Red", "White"];
+  /* Brush colour packs (Air Canvas). Neon is the original palette, so the
+     default behaviour — including peace-sign cycling — is unchanged. */
+  var COLOR_PACKS = {
+    neon: { label: "✨ Neon", colors: COLORS, names: COLOR_NAMES },
+    pastel: {
+      label: "🌸 Pastel",
+      colors: ["#f9a8d4", "#fdba74", "#fde68a", "#6ee7b7",
+        "#7dd3fc", "#c4b5fd", "#fca5a5", "#fef3c7"],
+      names: ["Pastel Pink", "Peach", "Butter", "Mint",
+        "Sky", "Lavender", "Rose", "Cream"]
+    },
+    india: {
+      label: "🇮🇳 India",
+      colors: ["#ff9933", "#ffb703", "#e11d63", "#14b8a6",
+        "#16a34a", "#2563eb", "#d946ef", "#ffffff"],
+      names: ["Saffron", "Marigold", "Rose", "Peacock",
+        "India Green", "Ashoka Blue", "Magenta", "White"]
+    },
+    mono: {
+      label: "⬛ Mono",
+      colors: ["#ffffff", "#e5e7eb", "#d1d5db", "#9ca3af",
+        "#6b7280", "#4b5563", "#374151", "#000000"],
+      names: ["White", "Mist", "Silver", "Grey",
+        "Slate", "Charcoal", "Graphite", "Black"]
+    }
+  };
+  var activePack = "neon";
+  function packColors() { return COLOR_PACKS[activePack].colors; }
+  function packNames() { return COLOR_PACKS[activePack].names; }
+  function setColorPack(name) {
+    if (COLOR_PACKS[name]) activePack = name;
+    return activePack;
+  }
   var PINCH_RATIO = 0.38; /* thumb-tip↔index-tip distance / hand size */
 
   function isNum(v) { return typeof v === "number" && isFinite(v); }
@@ -144,10 +177,10 @@
 
   function createDrawState(options) {
     var opts = options || {};
-    var colorIndex = ((opts.colorIndex || 0) % COLORS.length + COLORS.length) % COLORS.length;
+    var colorIndex = ((opts.colorIndex || 0) % packColors().length + packColors().length) % packColors().length;
     return {
       colorIndex: colorIndex,
-      color: COLORS[colorIndex],
+      color: packColors()[colorIndex],
       brushWidth: isNum(opts.brushWidth) ? opts.brushWidth : 8,
       mode: "idle",            /* idle | drawing | erasing | paused */
       drawing: false,
@@ -179,8 +212,8 @@
     if (!Array.isArray(state.strokes)) state.strokes = [];
     if (!Array.isArray(state.erasePoints)) state.erasePoints = [];
     if (!isNum(state.colorIndex)) state.colorIndex = 0;
-    state.colorIndex = ((state.colorIndex % COLORS.length) + COLORS.length) % COLORS.length;
-    state.color = COLORS[state.colorIndex];
+    state.colorIndex = ((state.colorIndex % packColors().length) + packColors().length) % packColors().length;
+    state.color = packColors()[state.colorIndex];
     state.colorChanged = false;
 
     var g = normaliseGesture(gesture);
@@ -236,8 +269,8 @@
       state.currentStroke = null; state.lastPoint = null;
       state.lastAction = "colour";
       if (entered) { /* holding peace must not cycle repeatedly */
-        state.colorIndex = (state.colorIndex + 1) % COLORS.length;
-        state.color = COLORS[state.colorIndex];
+        state.colorIndex = (state.colorIndex + 1) % packColors().length;
+        state.color = packColors()[state.colorIndex];
         state.colorChanged = true;
       }
     } else { /* thumbs-up, pointing, unknown, anything else: idle */
@@ -260,6 +293,9 @@
     pinchRatio: pinchRatio,
     COLORS: COLORS.slice(),
     COLOR_NAMES: COLOR_NAMES.slice(),
+    COLOR_PACKS: COLOR_PACKS,
+    setColorPack: setColorPack,
+    getColorPack: function () { return activePack; },
     PINCH_RATIO: PINCH_RATIO
   };
 
@@ -555,6 +591,8 @@
     var candidate = "unknown", candidateFrames = 0;
     var handPrev = null, handSmooth = null, lastPeaceAt = 0;
     var skeleton = h.checkbox("Show hand skeleton overlay", true);
+    var symmetryMode = "off";       /* off | mirror (2-way) | kaleidoscope (4-way) */
+    setColorPack("neon");           /* every visit starts on the Neon pack */
 
     function setMode(text) { if (modeLabel.textContent !== text) modeLabel.textContent = text; }
     function idleModeText() {
@@ -577,10 +615,10 @@
         "background:" + hex + ";border:3px solid rgba(128,128,128,.5)";
       b.addEventListener("click", function () {
         state.colorIndex = i;
-        state.color = COLORS[i];
+        state.color = packColors()[i];
         eraseToggle = false;
         syncPalette();
-        h.toast("Colour: " + COLOR_NAMES[i]);
+        h.toast("Colour: " + packNames()[i]);
       });
       paletteWrap.appendChild(b);
       return b;
@@ -599,10 +637,50 @@
     brush.setAttribute("aria-label", "Brush size");
     brush.style.minHeight = "48px";
     var brushVal = h.el("span", "hint", "8");
+    brush.style.flex = "1"; brush.style.minWidth = "0"; brushVal.style.flex = "none";
     brush.addEventListener("input", function () {
       state.brushWidth = +brush.value;
       brushVal.textContent = brush.value;
     });
+
+    /* ---- colour pack, symmetry, watermark controls ---- */
+    function refreshPalette() {
+      paletteBtns.forEach(function (b, i) {
+        b.style.background = packColors()[i];
+        b.setAttribute("aria-label", "Colour " + packNames()[i]);
+        b.title = packNames()[i];
+      });
+      state.color = packColors()[state.colorIndex];
+      syncPalette();
+    }
+    var packSelect = h.select(Object.keys(COLOR_PACKS).map(function (key) {
+      return [key, COLOR_PACKS[key].label];
+    }), "neon");
+    packSelect.setAttribute("aria-label", "Brush colour pack");
+    packSelect.style.minHeight = "48px";
+    packSelect.addEventListener("change", function () {
+      setColorPack(packSelect.value);
+      eraseToggle = false;
+      refreshPalette();
+      h.toast(COLOR_PACKS[activePack].label + " pack — now painting in " +
+        packNames()[state.colorIndex]);
+    });
+    var symmetrySelect = h.select([
+      ["off", "Off"],
+      ["mirror", "🪞 Mirror — 2-way"],
+      ["kaleidoscope", "❄️ Kaleidoscope — 4-way"]
+    ], "off");
+    symmetrySelect.setAttribute("aria-label", "Symmetry mode");
+    symmetrySelect.style.minHeight = "48px";
+    symmetrySelect.addEventListener("change", function () {
+      symmetryMode = symmetrySelect.value;
+      h.toast(symmetryMode === "off" ? "Symmetry off"
+        : symmetryMode === "mirror"
+          ? "Mirror on — your drawing is reflected left ↔ right"
+          : "Kaleidoscope on — your drawing is reflected 4 ways");
+    });
+    var watermark = h.checkbox(
+      "Add “Made with ToolsForAll” strip to saved PNG", true);
 
     /* ---- drawing primitives ---- */
     function pushHistory() {
@@ -611,7 +689,7 @@
         if (history.length > 12) history.shift();
       } catch (e) { /* canvas tainted/blocked: undo just unavailable */ }
     }
-    function drawSegment(from, to, width, colour, erase) {
+    function drawSegmentRaw(from, to, width, colour, erase) {
       dctx.save();
       dctx.lineCap = "round";
       dctx.lineJoin = "round";
@@ -639,6 +717,25 @@
       }
       dctx.restore();
     }
+    /* Symmetry: every segment (hand pinch, open-palm erase, mouse/touch
+       draw + erase) is replayed mirrored. Mirror = left↔right (2-way);
+       kaleidoscope adds top↔bottom (4-way). */
+    function symmetryTransforms() {
+      var W = stage.drawing.width, H = stage.drawing.height;
+      var list = [function (p) { return { x: p.x, y: p.y }; }];
+      if (symmetryMode === "mirror" || symmetryMode === "kaleidoscope")
+        list.push(function (p) { return { x: W - p.x, y: p.y }; });
+      if (symmetryMode === "kaleidoscope") {
+        list.push(function (p) { return { x: p.x, y: H - p.y }; });
+        list.push(function (p) { return { x: W - p.x, y: H - p.y }; });
+      }
+      return list;
+    }
+    function drawSegment(from, to, width, colour, erase) {
+      symmetryTransforms().forEach(function (t) {
+        drawSegmentRaw(t(from), t(to), width, colour, erase);
+      });
+    }
     function clearOverlay() {
       octx.clearRect(0, 0, stage.overlay.width, stage.overlay.height);
     }
@@ -649,13 +746,16 @@
       octx.strokeStyle = gesture === "fist" ? "rgba(248,113,113,.95)"
         : gesture === "open-palm" ? "rgba(255,255,255,.9)" : state.color;
       octx.lineWidth = 3;
-      octx.beginPath();
-      octx.arc(point.x, point.y, r, 0, Math.PI * 2);
-      octx.stroke();
       octx.fillStyle = octx.strokeStyle;
-      octx.beginPath();
-      octx.arc(point.x, point.y, 3, 0, Math.PI * 2);
-      octx.fill();
+      symmetryTransforms().forEach(function (t) { /* mirrored cursors too */
+        var p = t(point);
+        octx.beginPath();
+        octx.arc(p.x, p.y, r, 0, Math.PI * 2);
+        octx.stroke();
+        octx.beginPath();
+        octx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+        octx.fill();
+      });
       octx.restore();
     }
 
@@ -681,11 +781,11 @@
             var now = Date.now();
             if (now - lastPeaceAt < 800) {
               /* Flicker back into peace: undo the extra colour cycle. */
-              state.colorIndex = (state.colorIndex + COLORS.length - 1) % COLORS.length;
-              state.color = COLORS[state.colorIndex];
+              state.colorIndex = (state.colorIndex + packColors().length - 1) % packColors().length;
+              state.color = packColors()[state.colorIndex];
             } else lastPeaceAt = now;
             syncPalette();
-            setMode("✌️ Peace — colour changed to " + COLOR_NAMES[state.colorIndex]);
+            setMode("✌️ Peace — colour changed to " + packNames()[state.colorIndex]);
           } else if (committed === "fist") setMode("✊ Fist — paused");
           else if (committed === "unknown") setMode(idleModeText());
           else setMode("✋ " + committed.replace("-", " ") + " — pinch to paint");
@@ -729,7 +829,7 @@
           handPrev = point;
         }
         drawCursor(point, gesture);
-        setMode("🤏 Pinching — painting in " + COLOR_NAMES[state.colorIndex]);
+        setMode("🤏 Pinching — painting in " + packNames()[state.colorIndex]);
       } else if (gesture === "open-palm") {
         var palm = { x: (1 - lm[9].x) * W, y: lm[9].y * H };
         var eraseWidth = clamp(state.brushWidth * 4.5, 24, 120);
@@ -849,7 +949,7 @@
       eraseToggle = !eraseToggle;
       syncPalette();
       h.toast(eraseToggle ? "Eraser on — drag over the drawing to erase"
-        : "Drawing in " + COLOR_NAMES[state.colorIndex]);
+        : "Drawing in " + packNames()[state.colorIndex]);
     }, "ghost");
 
     var undoBtn = bigBtn(h, "↩ Undo", function () {
@@ -873,7 +973,12 @@
       h.toast("Canvas cleared — Undo brings it back.");
     }, "ghost");
     var saveBtn = bigBtn(h, "⬇ Save PNG", async function () {
-      var out = h.canvas(stage.drawing.width, stage.drawing.height);
+      /* Watermark (default on): a small footer strip is added below the
+         artwork on the exported PNG only — the on-screen canvas and the
+         drawing itself are never touched. */
+      var strip = watermark.input.checked
+        ? Math.max(40, Math.round(stage.drawing.height * 0.05)) : 0;
+      var out = h.canvas(stage.drawing.width, stage.drawing.height + strip);
       var ctx = out.getContext("2d");
       var grad = ctx.createRadialGradient(
         out.width / 2, 0, 80, out.width / 2, out.height / 2, out.width * 0.85);
@@ -882,9 +987,26 @@
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, out.width, out.height);
       ctx.drawImage(stage.drawing, 0, 0);
+      if (strip) {
+        var y = stage.drawing.height;
+        ctx.fillStyle = "rgba(11,16,32,.92)";
+        ctx.fillRect(0, y, out.width, strip);
+        var line = ctx.createLinearGradient(0, 0, out.width, 0);
+        line.addColorStop(0, "#22d3ee");
+        line.addColorStop(0.5, "#0b7a5c");
+        line.addColorStop(1, "#f472b6");
+        ctx.fillStyle = line;
+        ctx.fillRect(0, y, out.width, Math.max(2, Math.round(strip * 0.06)));
+        ctx.fillStyle = "#e2e8f0";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.font = "600 " + Math.round(strip * 0.42) + "px system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif";
+        ctx.fillText("🧰 Made with ToolsForAll • toolsforall.pages.dev",
+          out.width / 2, y + strip / 2 + 1);
+      }
       var blob = await h.canvasBlob(out);
       h.download(blob, "air-canvas.png");
-      h.toast("Saved air-canvas.png");
+      h.toast("Saved air-canvas.png" + (strip ? " with ToolsForAll strip" : ""));
     });
 
     var unavailable = cameraUnavailableReason();
@@ -902,8 +1024,11 @@
       modeLabel,
       stage.wrap,
       status,
+      h.row(h.field("Brush colour pack", packSelect),
+        h.field("Symmetry", symmetrySelect,
+          "Mirror reflects left ↔ right; kaleidoscope reflects 4 ways. Works for hand, mouse and touch.")),
       h.field("Colour (or show a peace sign ✌️ to cycle)", paletteWrap),
-      h.row(h.field("Brush size", h.row(brush, brushVal)), skeleton.wrap),
+      h.row(h.field("Brush size", h.row(brush, brushVal)), skeleton.wrap, watermark.wrap),
       h.actions(eraseBtn, undoBtn, clearBtn, saveBtn),
       h.el("h3", null, "Gesture guide"),
       legendList(h, [
@@ -911,6 +1036,9 @@
         "🖐️ Open palm — erase where your palm moves.",
         "✊ Fist — pause (lift the pen without drawing).",
         "✌️ Peace sign — switch to the next colour (show it again for the next one).",
+        "🎨 Colour packs — Neon, Pastel, India and Mono change the whole palette; peace-sign cycling stays inside the pack you picked.",
+        "🪞 Symmetry — Mirror reflects your drawing left ↔ right, Kaleidoscope reflects it 4 ways, for hand and mouse/touch alike. Great for mandalas and rangoli.",
+        "🧰 Saved PNGs get a small “Made with ToolsForAll” strip at the bottom by default — untick it above if you want the artwork alone.",
         "No camera? Draw with touch or mouse on the canvas; use the colour buttons, brush slider, eraser, undo, clear and Save PNG — everything works by keyboard and touch too."
       ]),
       h.note("Tips: good light on your hand helps tracking; keep your whole hand in frame, " +

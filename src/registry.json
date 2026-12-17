@@ -2230,5 +2230,389 @@
   "desc": "Detect movement with your camera, fully private and local",
   "icon": "📹",
   "popular": false
+ },
+ {
+  "slug": "hand-fruit-ninja",
+  "name": "Hand Fruit Ninja",
+  "cat": "Daily & Fun",
+  "desc": "Slice flying fruit with your hand in front of the camera",
+  "icon": "🍉",
+  "popular": true
+ },
+ {
+  "slug": "bubble-pop",
+  "name": "Bubble Pop Game",
+  "cat": "Daily & Fun",
+  "desc": "Pop bubbles by touching them in the air with your finger",
+  "icon": "🫧",
+  "popular": true
+ },
+ {
+  "slug": "air-drum-kit",
+  "name": "Air Drum Kit",
+  "cat": "Daily & Fun",
+  "desc": "Play a drum kit in the air with hand tracking",
+  "icon": "🥁",
+  "popular": true
+ },
+ {
+  "slug": "gesture-dj",
+  "name": "Gesture DJ",
+  "cat": "Daily & Fun",
+  "desc": "Control music effects with your hand height and position",
+  "icon": "🎧",
+  "popular": false
+ },
+ {
+  "slug": "virtual-try-on",
+  "name": "Virtual Try-On",
+  "cat": "Daily & Fun",
+  "desc": "Try glasses, hats and masks that follow your face",
+  "icon": "🕶️",
+  "popular": true
+ },
+ {
+  "slug": "smile-photo-booth",
+  "name": "Smile Photo Booth",
+  "cat": "Daily & Fun",
+  "desc": "Camera auto-clicks your photo when you smile",
+  "icon": "😄",
+  "popular": false
+ },
+ {
+  "slug": "sign-language-alphabet",
+  "name": "Sign Language Alphabet",
+  "cat": "Daily & Fun",
+  "desc": "Show hand signs and see the ASL letter, with practice mode",
+  "icon": "🤟",
+  "popular": false
+ },
+ {
+  "slug": "posture-corrector",
+  "name": "Posture Corrector",
+  "cat": "Daily & Fun",
+  "desc": "Camera warns you when you slouch at your desk",
+  "icon": "🧍",
+  "popular": true
+ },
+ {
+  "slug": "pushup-squat-counter",
+  "name": "Push-up & Squat Counter",
+  "cat": "Daily & Fun",
+  "desc": "Count your reps automatically with body tracking",
+  "icon": "💪",
+  "popular": false
+ },
+ {
+  "slug": "shape-painter-3d",
+  "name": "3D Shape Painter",
+  "cat": "Daily & Fun",
+  "desc": "Create and rotate 3D-style shapes with your hand",
+  "icon": "🧊",
+  "popular": false
+ },
+ {
+  "slug": "loan-amortization-schedule",
+  "name": "Loan Amortization Schedule",
+  "cat": "Calculators",
+  "desc": "Full month-by-month loan repayment table with CSV download",
+  "icon": "📉",
+  "popular": false
+ },
+ {
+  "slug": "time-duration-calculator",
+  "name": "Time Duration Calculator",
+  "cat": "Calculators",
+  "desc": "Duration between two times, add or subtract time",
+  "icon": "⏱️",
+  "popular": false
+ },
+ {
+  "slug": "meeting-cost-calculator",
+  "name": "Meeting Cost Calculator",
+  "cat": "Office & Business",
+  "desc": "See what a meeting really costs your team",
+  "icon": "💸",
+  "popular": false
+ },
+ {
+  "slug": "rent-vs-buy-calculator",
+  "name": "Rent vs Buy Calculator",
+  "cat": "Calculators",
+  "desc": "Compare renting vs buying a home over the years",
+  "icon": "🏠",
+  "popular": false
+ },
+ {
+  "slug": "credit-card-payoff-calculator",
+  "name": "Credit Card Payoff Calculator",
+  "cat": "Calculators",
+  "desc": "Months and interest to clear your card balance",
+  "icon": "💳",
+  "popular": false
+ },
+ {
+  "slug": "roman-numeral-converter",
+  "name": "Roman Numeral Converter",
+  "cat": "Generators",
+  "desc": "Convert numbers to Roman numerals and back",
+  "icon": "🏛️",
+  "popular": false
+ },
+ {
+  "slug": "contact-card-qr",
+  "name": "Contact Card QR Maker",
+  "cat": "Generators",
+  "desc": "Make a vCard QR code people can scan to save your contact",
+  "icon": "📇",
+  "popular": false
+ },
+ {
+  "slug": "qr-code-scanner",
+  "name": "QR Code Scanner",
+  "cat": "Developer",
+  "desc": "Scan a QR code from an image, fully on your device",
+  "icon": "📷",
+  "popular": true
+ },
+ {
+  "slug": "barcode-scanner",
+  "name": "Barcode Scanner",
+  "cat": "Developer",
+  "desc": "Decode a barcode from an image in your browser",
+  "icon": "🏷️",
+  "popular": false
+ },
+ {
+  "slug": "html-to-markdown",
+  "name": "HTML to Markdown",
+  "cat": "Developer",
+  "desc": "Convert HTML code to clean Markdown text",
+  "icon": "🔁",
+  "popular": false
+ },
+ {
+  "slug": "subnet-calculator",
+  "name": "Subnet Calculator",
+  "cat": "Developer",
+  "desc": "IPv4 subnet, network, broadcast and host range calculator",
+  "icon": "🌐",
+  "popular": false
+ },
+ {
+  "slug": "file-hash-compare",
+  "name": "File Hash Compare",
+  "cat": "Metadata & Privacy",
+  "desc": "Check if two files are identical with SHA-256 hashes",
+  "icon": "🔐",
+  "popular": false
+ },
+ {
+  "slug": "image-metadata-batch-cleaner",
+  "name": "Batch Photo Metadata Cleaner",
+  "cat": "Metadata & Privacy",
+  "desc": "Strip EXIF location data from many photos at once",
+  "icon": "🧹",
+  "popular": false
+ },
+ {
+  "slug": "whatsapp-chat-analyzer",
+  "name": "WhatsApp Chat Analyzer",
+  "cat": "Text",
+  "desc": "Analyze an exported WhatsApp chat locally, counts only",
+  "icon": "💬",
+  "popular": true
+ },
+ {
+  "slug": "pdf-word-counter",
+  "name": "PDF Word Counter",
+  "cat": "PDF",
+  "desc": "Count words, characters and reading time in a PDF",
+  "icon": "🔢",
+  "popular": false
+ },
+ {
+  "slug": "image-to-ascii-art",
+  "name": "Image to ASCII Art",
+  "cat": "Image",
+  "desc": "Turn a photo into ASCII art text",
+  "icon": "🎞️",
+  "popular": false
+ },
+ {
+  "slug": "rock-paper-scissors",
+  "name": "Rock Paper Scissors vs Computer",
+  "cat": "Daily & Fun",
+  "desc": "Play with hand gestures against the computer",
+  "icon": "✊",
+  "popular": true
+ },
+ {
+  "slug": "dont-smile-challenge",
+  "name": "Don't Smile Challenge",
+  "cat": "Daily & Fun",
+  "desc": "How long can you keep a straight face on camera",
+  "icon": "😐",
+  "popular": false
+ },
+ {
+  "slug": "emoji-mimic-challenge",
+  "name": "Emoji Mimic Challenge",
+  "cat": "Daily & Fun",
+  "desc": "Copy the emoji face and get scored by your camera",
+  "icon": "🤪",
+  "popular": false
+ },
+ {
+  "slug": "flappy-face",
+  "name": "Flappy Face Game",
+  "cat": "Daily & Fun",
+  "desc": "Blink or open your mouth to flap through pipes",
+  "icon": "🐤",
+  "popular": false
+ },
+ {
+  "slug": "face-shape-finder",
+  "name": "Face Shape Finder",
+  "cat": "Daily & Fun",
+  "desc": "Find your face shape and hairstyle tips with camera",
+  "icon": "💇",
+  "popular": false
+ },
+ {
+  "slug": "finger-math-kids",
+  "name": "Finger Math for Kids",
+  "cat": "Daily & Fun",
+  "desc": "Answer maths questions by showing fingers to camera",
+  "icon": "🖐️",
+  "popular": false
+ },
+ {
+  "slug": "neon-skeleton-trails",
+  "name": "Neon Skeleton & Light Trails",
+  "cat": "Daily & Fun",
+  "desc": "Glowing skeleton and fingertip light trails on camera",
+  "icon": "🌈",
+  "popular": true
+ },
+ {
+  "slug": "match-the-pose",
+  "name": "Match the Pose Game",
+  "cat": "Daily & Fun",
+  "desc": "Copy the target pose and get a match score",
+  "icon": "🧘",
+  "popular": false
+ },
+ {
+  "slug": "study-focus-tracker",
+  "name": "Study Focus Tracker",
+  "cat": "Daily & Fun",
+  "desc": "Camera tracks focus time and distractions while studying",
+  "icon": "📚",
+  "popular": false
+ },
+ {
+  "slug": "festival-poster-maker",
+  "name": "Festival Poster & DP Maker",
+  "cat": "Office & Business",
+  "desc": "Make festival greeting posters and profile DPs",
+  "icon": "🪔",
+  "popular": true
+ },
+ {
+  "slug": "marriage-biodata-maker",
+  "name": "Marriage Biodata Maker",
+  "cat": "Office & Business",
+  "desc": "Create an elegant marriage biodata with photo",
+  "icon": "💍",
+  "popular": true
+ },
+ {
+  "slug": "whatsapp-sticker-maker",
+  "name": "WhatsApp Sticker Maker",
+  "cat": "Social Media",
+  "desc": "Turn a photo into a 512x512 WhatsApp sticker",
+  "icon": "🏷️",
+  "popular": true
+ },
+ {
+  "slug": "linkedin-carousel-maker",
+  "name": "LinkedIn Carousel Maker",
+  "cat": "Social Media",
+  "desc": "Design multi-slide LinkedIn carousel posts",
+  "icon": "🎠",
+  "popular": false
+ },
+ {
+  "slug": "youtube-thumbnail-maker",
+  "name": "YouTube Thumbnail Maker",
+  "cat": "Social Media",
+  "desc": "Make bold 1280x720 YouTube thumbnails",
+  "icon": "▶️",
+  "popular": false
+ },
+ {
+  "slug": "photo-to-cartoon",
+  "name": "Photo to Cartoon",
+  "cat": "Image",
+  "desc": "Turn a photo into a cartoon-style image",
+  "icon": "🎨",
+  "popular": false
+ },
+ {
+  "slug": "name-picker",
+  "name": "Random Name Picker",
+  "cat": "Daily & Fun",
+  "desc": "Pick a random winner from a list of names",
+  "icon": "🎲",
+  "popular": false
+ },
+ {
+  "slug": "photo-jigsaw-puzzle",
+  "name": "Photo Jigsaw Puzzle",
+  "cat": "Daily & Fun",
+  "desc": "Turn your photo into a playable jigsaw puzzle",
+  "icon": "🧩",
+  "popular": false
+ },
+ {
+  "slug": "excel-compare-sheets",
+  "name": "Excel Compare Two Sheets",
+  "cat": "Excel & Data",
+  "desc": "Compare two Excel or CSV files and see differences",
+  "icon": "🔍",
+  "popular": false
+ },
+ {
+  "slug": "kruti-dev-to-unicode",
+  "name": "Kruti Dev to Unicode Converter",
+  "cat": "Text",
+  "desc": "Convert Kruti Dev Hindi typing to Unicode and back",
+  "icon": "अ",
+  "popular": true
+ },
+ {
+  "slug": "aadhaar-mask-maker",
+  "name": "Aadhaar Mask & Print Maker",
+  "cat": "Metadata & Privacy",
+  "desc": "Mask first 8 Aadhaar digits locally before sharing",
+  "icon": "🪪",
+  "popular": true
+ },
+ {
+  "slug": "know-me-quiz-maker",
+  "name": "Know-Me Quiz Maker",
+  "cat": "Daily & Fun",
+  "desc": "Make a quiz about yourself and share it by link",
+  "icon": "❓",
+  "popular": false
+ },
+ {
+  "slug": "hindi-typing-test",
+  "name": "Hindi Typing Test",
+  "cat": "Daily & Fun",
+  "desc": "Test your Devanagari Hindi typing speed",
+  "icon": "⌨️",
+  "popular": false
  }
 ]
