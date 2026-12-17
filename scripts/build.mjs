@@ -21,7 +21,7 @@ const CAT_MODULE = {
   "Developer": ["dev.js", "dev2.js", "batch3-dev.js", "batch6-useful2.js"], "Excel & Data": ["data.js", "batch3-data.js", "batch7-useful.js", "batch8-data.js"],
   "Office & Business": ["office.js", "office2.js", "batch3-office.js", "batch4-office.js", "batch6-useful1.js", "batch7-creator.js", "batch8-office.js"], "Calculators": ["calc.js", "calc2.js", "batch3-calc.js", "batch4-calc.js", "batch6-useful1.js", "batch7-splitbill.js", "batch8-calc.js"],
   "Generators": ["gen.js", "batch4-text.js", "batch6-useful1.js"], "Daily & Fun": ["daily.js", "daily2.js", "batch3-daily.js", "batch5-camera.js", "batch5-camera2.js", "batch6-camera1.js", "batch6-camera2.js", "batch6-camera3.js", "batch7-camera1.js", "batch7-camera2.js", "batch7-useful.js", "batch8-camera.js", "batch8-game.js"],
-  "Social Media": ["social.js", "batch3-social.js", "batch7-creator.js"], "Video & Audio": ["media.js", "batch8-media.js"], "File Tools": ["files.js", "batch3-files.js"],
+  "Social Media": ["social.js", "batch3-social.js", "batch7-creator.js"], "Video & Audio": ["media.js", "batch8-media.js", "batch9-voice.js"], "File Tools": ["files.js", "batch3-files.js"],
 };
 const CAT_COLOR = {
   "PDF": ["#dc2626", "#fdecec"], "Image": ["#2563eb", "#e8effe"],
@@ -116,7 +116,14 @@ function head(title, desc, path, extra = "") {
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#0b7a5c">
+<meta name="theme-color" id="tfa-theme-color" content="#0b7a5c">
+<meta name="color-scheme" content="light dark">
+<script>/* theme before first paint: saved choice, else system preference */
+(function(){var t=null;try{t=localStorage.getItem("tfa-theme")}catch(e){}
+if(t!=="dark"&&t!=="light")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+document.documentElement.setAttribute("data-theme",t);
+document.documentElement.style.colorScheme=t;
+var m=document.getElementById("tfa-theme-color");if(m)m.setAttribute("content",t==="dark"?"#0b1520":"#0b7a5c");})();</script>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="${SITE.name}">
@@ -127,30 +134,30 @@ function head(title, desc, path, extra = "") {
 .next-steps{margin:26px 0 4px}.next-steps h2{font-size:20px;margin:0 0 4px}
 .next-steps .sub{color:var(--muted);margin:0 0 12px}
 .next-chips{display:flex;flex-wrap:wrap;gap:9px}
-.next-chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 15px;background:#fff;
+.next-chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 15px;background:var(--card);
 border:1.5px solid var(--line);border-radius:999px;font-weight:650;color:var(--ink);box-shadow:var(--shadow);
 transition:border-color .15s,transform .12s,box-shadow .15s}
 .next-chip:hover{border-color:var(--brand);text-decoration:none;transform:translateY(-1px);
 box-shadow:0 6px 18px rgba(11,122,92,.16)}
-.next-chip .next-cat{font-size:11.5px;font-weight:700;color:var(--brand-dark);background:#eaf6f1;
+.next-chip .next-cat{font-size:11.5px;font-weight:700;color:var(--brand-dark);background:var(--brand-soft);
 border-radius:999px;padding:2px 8px}
 .next-chip:focus-visible,.guide-card:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
 .guide-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:14px;margin:16px 0 30px}
-.guide-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;
+.guide-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;
 box-shadow:var(--shadow);color:var(--ink);display:block;transition:transform .12s,border-color .12s}
 .guide-card:hover{text-decoration:none;transform:translateY(-2px);border-color:var(--brand)}
 .guide-card h3{margin:8px 0 6px;font-size:17px}.guide-card p{color:var(--muted);margin:0;font-size:14.5px}
 .guide-emoji{font-size:26px}
 .guide-body{max-width:780px}.guide-body h1{font-size:clamp(26px,4.5vw,38px);letter-spacing:-.02em;margin:10px 0 8px}
-.guide-body h2{font-size:22px;margin:30px 0 8px}.guide-body p,.guide-body li{color:#2c3e50}
+.guide-body h2{font-size:22px;margin:30px 0 8px}.guide-body p,.guide-body li{color:var(--body-soft)}
 .guide-body ol,.guide-body ul{padding-left:22px}.guide-body li{margin:6px 0}
-.guide-faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin:9px 0}
+.guide-faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin:9px 0}
 .guide-faq summary{font-weight:700;cursor:pointer;min-height:28px}
 .guide-faq details p{margin:8px 0 2px;color:var(--muted)}
 .guide-tools{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0 4px}
-.share-box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+.share-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
 padding:18px;margin:16px 0;word-break:break-word}
-.share-box .shared-text{white-space:pre-wrap;background:#f4f8f6;border-radius:10px;padding:12px 14px;margin:10px 0}
+.share-box .shared-text{white-space:pre-wrap;background:var(--surface-2);border-radius:10px;padding:12px 14px;margin:10px 0}
 @media(prefers-reduced-motion:reduce){.next-chip,.guide-card{transition:none}}
 </style>
 ${extra}
@@ -159,7 +166,7 @@ ${extra}
 const header = `<body>
 <header class="site"><div class="wrap header-in">
 <a class="logo" href="/"><span class="logo-mark">🧰</span>Tools<em>ForAll</em></a>
-<nav class="main"><a href="/#tools">All tools</a><a class="nav-popular" href="/#popular">Start here</a><a href="/guides/">Guides</a><a href="mailto:${SITE.email}">Feedback</a></nav>
+<nav class="main"><a href="/#tools">All tools</a><a class="nav-popular" href="/#popular">Start here</a><a href="/guides/">Guides</a><a href="mailto:${SITE.email}">Feedback</a><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false" title="Dark / light mode"><span class="theme-icon-moon" aria-hidden="true">🌙</span><span class="theme-icon-sun" aria-hidden="true">☀️</span></button></nav>
 </div></header>`;
 const footer = `<footer class="site"><div class="wrap">
 <div class="foot-grid">

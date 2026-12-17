@@ -332,6 +332,7 @@ aadhaar-mask-maker|Aadhaar Mask & Print Maker|Metadata & Privacy|Mask first 8 Aa
 know-me-quiz-maker|Know-Me Quiz Maker|Daily & Fun|Make a quiz about yourself and share it by link|❓|0
 hindi-typing-test|Hindi Typing Test|Daily & Fun|Test your Devanagari Hindi typing speed|⌨️|0
 split-bill-friend|Split Bill Friend|Calculators|Split trip expenses with friends and settle who pays whom|🧾|1
+voice-translator-indian-girl|Voice Translator — Indian Girl Voice|Video & Audio|Speak or type and hear it back in a sweet Indian girl voice|🎙️|1
 """.strip()
 
 tools = []

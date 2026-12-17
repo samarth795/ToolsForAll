@@ -1,6 +1,6 @@
 /* Home page: search, category filter, favourites, recent. Also wires favourite
-   stars + footer category links on tool pages, plus site-wide Command-K
-   quick search and the Privacy proof modal (injected on every page). */
+   stars + footer category links on tool pages, the dark/light theme toggle,
+   and site-wide Command-K quick search (hidden shortcut, every page). */
 (function () {
   "use strict";
   function getFavs() {
@@ -38,53 +38,74 @@
   });
   paintFavs();
 
+  /* ================= dark / light theme toggle (every page) =============
+     The pre-paint script in the build template sets data-theme from the
+     saved choice or the system preference; here we sync the header button
+     and persist the user's choice. */
+  (function themeToggle() {
+    function current() {
+      return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+    }
+    function apply(theme, save) {
+      document.documentElement.setAttribute("data-theme", theme);
+      document.documentElement.style.colorScheme = theme;
+      var meta = document.getElementById("tfa-theme-color");
+      if (meta) meta.setAttribute("content", theme === "dark" ? "#0b1520" : "#0b7a5c");
+      document.querySelectorAll("[data-theme-toggle]").forEach(function (btn) {
+        btn.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+        btn.setAttribute("aria-label",
+          theme === "dark" ? "Switch to light mode" : "Switch to dark mode");
+      });
+      if (save) { try { localStorage.setItem("tfa-theme", theme); } catch (e) { /* ignore */ } }
+    }
+    document.querySelectorAll("[data-theme-toggle]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        apply(current() === "dark" ? "light" : "dark", true);
+      });
+    });
+    apply(current(), false);
+    if (window.matchMedia) {
+      var mq = window.matchMedia("(prefers-color-scheme: dark)");
+      var onSystemChange = function (e) {
+        var saved = null;
+        try { saved = localStorage.getItem("tfa-theme"); } catch (err) { /* ignore */ }
+        if (saved !== "dark" && saved !== "light") apply(e.matches ? "dark" : "light", false);
+      };
+      if (mq.addEventListener) mq.addEventListener("change", onSystemChange);
+      else if (mq.addListener) mq.addListener(onSystemChange);
+    }
+  })();
+
   /* ================= site features (home + every tool page) =================
      home.js is the one script loaded on all pages, and the header/footer
-     markup is baked in at build time — so Command-K search and the Privacy
-     proof modal are injected here, with their own scoped styles, leaving
-     the existing shiny design untouched. */
+     markup is baked in at build time — so Command-K search is injected
+     here, with its own scoped styles, leaving the shiny design untouched.
+     There is deliberately no visible search pill/hint: the home search box
+     is the visible entry, Ctrl/Cmd-K is the hidden shortcut. */
   (function siteFeatures() {
     var style = document.createElement("style");
     style.textContent =
       ".tfa-kbd{display:inline-flex;align-items:center;gap:2px;font:600 12px/1 inherit;color:var(--muted);" +
-      "background:#eef3f7;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:4px 6px}" +
-      ".tfa-cmdk-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;min-width:44px;padding:6px 12px;cursor:pointer;" +
-      "font:600 14px inherit;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:999px;" +
-      "transition:border-color .15s,box-shadow .15s,transform .12s}" +
-      ".tfa-cmdk-btn:hover{border-color:var(--brand);box-shadow:0 4px 14px rgba(11,122,92,.18)}" +
-      ".tfa-cmdk-btn:active{transform:scale(.96)}" +
-      ".search-box .tfa-kbd{position:absolute;right:16px;top:50%;transform:translateY(-50%);cursor:pointer}" +
-      ".search-box input{padding-right:76px}" +
-      "@media(max-width:680px){.search-box .tfa-kbd{display:none}.search-box input{padding-right:20px}" +
-      ".tfa-cmdk-btn .tfa-cmdk-word,.tfa-cmdk-btn .tfa-kbd{display:none}" +
-      ".tfa-foot-link{background:none;border:none;padding:0;cursor:pointer;font:inherit;color:#fff;text-align:left}" +
-      ".tfa-foot-link:hover{text-decoration:underline}" +
+      "background:var(--surface-2);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:4px 6px}" +
       ".tfa-overlay{position:fixed;inset:0;background:rgba(10,24,38,.55);z-index:400;display:grid;" +
       "justify-items:center;align-items:start;padding:9vh 16px 16px;opacity:0;transition:opacity .2s}" +
       ".tfa-overlay.open{opacity:1}" +
-      ".tfa-panel{background:#fff;border-radius:18px;width:100%;max-width:620px;overflow:hidden;" +
+      ".tfa-panel{background:var(--card);border-radius:18px;width:100%;max-width:620px;overflow:hidden;" +
       "box-shadow:0 24px 60px rgba(0,0,0,.3);animation:modal-up .3s cubic-bezier(.2,1.2,.3,1) both}" +
       ".tfa-panel input{width:100%;border:none;outline:none;font:inherit;font-size:17px;padding:18px 20px;" +
-      "border-bottom:1px solid var(--line);color:var(--ink);background:#fff}" +
+      "border-bottom:1px solid var(--line);color:var(--ink);background:var(--card)}" +
       ".tfa-results{max-height:min(52vh,440px);overflow:auto;padding:8px}" +
       ".tfa-result{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;color:var(--ink)}" +
       ".tfa-result:hover{text-decoration:none}" +
-      ".tfa-result.active{background:#eaf6f1;box-shadow:inset 0 0 0 1.5px #bfe3d4}" +
+      ".tfa-result.active{background:var(--brand-soft);box-shadow:inset 0 0 0 1.5px var(--brand-soft-border)}" +
       ".tfa-result .tfa-r-name{font-weight:700;font-size:15.5px}" +
       ".tfa-result .tfa-r-desc{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
       ".tfa-result .tfa-r-cat{margin-left:auto;flex:none;font-size:12px;font-weight:700;color:var(--brand-dark);" +
-      "background:#eaf6f1;border-radius:999px;padding:3px 9px}" +
+      "background:var(--brand-soft);border-radius:999px;padding:3px 9px}" +
       ".tfa-result .tfa-r-main{min-width:0}" +
       ".tfa-empty{padding:26px 18px;text-align:center;color:var(--muted)}" +
       ".tfa-panel-foot{display:flex;gap:14px;flex-wrap:wrap;padding:10px 16px;border-top:1px solid var(--line);" +
-      "color:var(--muted);font-size:12.5px;background:#fbfdff}" +
-      ".tfa-privacy{max-width:660px;max-height:86vh;overflow:auto;padding:28px 28px 22px;position:relative;text-align:left}" +
-      ".tfa-privacy h2{margin:0 36px 6px 0;font-size:23px}" +
-      ".tfa-privacy h3{margin:20px 0 6px;font-size:16px}" +
-      ".tfa-privacy p,.tfa-privacy li{color:#33475c;font-size:14.5px}" +
-      ".tfa-privacy ul,.tfa-privacy ol{margin:6px 0;padding-left:22px}" +
-      ".tfa-privacy li{margin:5px 0}" +
-      ".tfa-privacy code{background:#eef3f7;border-radius:5px;padding:1px 5px;font-size:12.5px;word-break:break-all}" +
+      "color:var(--muted);font-size:12.5px;background:var(--panel-foot)}" +
       "@media(prefers-reduced-motion:reduce){.tfa-panel{animation:none}.tfa-overlay{transition:none}}";
     document.head.appendChild(style);
 
@@ -329,127 +350,6 @@
       }
     });
 
-    /* ⌘K hints: header button (all pages) + home search box */
-    var nav = document.querySelector("nav.main");
-    if (nav) {
-      var cmdBtn = document.createElement("button");
-      cmdBtn.type = "button";
-      cmdBtn.className = "tfa-cmdk-btn";
-      cmdBtn.setAttribute("aria-label", "Search all tools (Control or Command K)");
-      cmdBtn.innerHTML = "🔍 <span class='tfa-cmdk-word'>Search</span> <span class='tfa-kbd'>⌘K</span>";
-      cmdBtn.addEventListener("click", openCmdK);
-      nav.appendChild(cmdBtn);
-    }
-    var searchBox = document.querySelector(".search-box");
-    if (searchBox) {
-      var hint = document.createElement("button");
-      hint.type = "button";
-      hint.className = "tfa-kbd";
-      hint.textContent = "⌘K";
-      hint.title = "Quick search (Ctrl/⌘ + K)";
-      hint.setAttribute("aria-label", "Quick search (Control or Command K)");
-      hint.addEventListener("click", openCmdK);
-      searchBox.appendChild(hint);
-    }
-
-    /* ---------- Privacy proof ---------- */
-    var privacyOverlay = null;
-    function closePrivacy() {
-      if (!privacyOverlay) return;
-      privacyOverlay.remove();
-      privacyOverlay = null;
-      document.body.style.overflow = "";
-      restoreFocus();
-    }
-    function openPrivacy() {
-      if (privacyOverlay) return;
-      rememberFocus();
-      privacyOverlay = document.createElement("div");
-      privacyOverlay.className = "tfa-overlay";
-      privacyOverlay.style.alignItems = "center";
-      privacyOverlay.style.paddingTop = "16px";
-      privacyOverlay.innerHTML =
-        "<div class='tfa-panel tfa-privacy' role='dialog' aria-modal='true' aria-label='Privacy proof'>" +
-        "<button class='modal-close' type='button' aria-label='Close'>✕</button>" +
-        "<h2>🔒 Privacy proof</h2>" +
-        "<p><strong>Your files, text and camera video are processed in your browser, on your device.</strong> " +
-        "There is no upload endpoint for tool files — nothing you drop into a tool is sent to a server. " +
-        "Don't take our word for it: the full list of network calls this site can make is below, " +
-        "with how to check each one yourself.</p>" +
-        "<h3>Every network call this site can make</h3><ul>" +
-        "<li><strong>This site itself</strong> (<code>toolsforall.pages.dev</code>, hosted on Cloudflare Pages) — " +
-        "the page, styles and tool code. Serving a page is all it does with tool files: it never receives them.</li>" +
-        "<li><strong>Page-view counts</strong> — Cloudflare Web Analytics (<code>static.cloudflareinsights.com</code>) " +
-        "counts how many people visit each page, with no cookies. It receives page-view information only — " +
-        "never your files, text or camera video. Counts are private to the site owner and are never shown publicly.</li>" +
-        "<li><strong>Code &amp; model downloads, on demand</strong> — some tools download a library or an on-device " +
-        "AI model the first time you open them (pinned versions from <code>cdn.jsdelivr.net</code>, and hand/face/pose " +
-        "models from <code>storage.googleapis.com</code>). These downloads run locally afterwards; your files and " +
-        "camera video are processed by that code on your device, not sent to the CDN. Like any website, the CDN " +
-        "does see your IP address and which file was requested.</li>" +
-        "<li><strong>Two labelled exceptions</strong> — the Dictionary tool sends the single word you look up to " +
-        "<code>dictionaryapi.dev</code>, and the Currency Converter fetches exchange rates from " +
-        "<code>api.frankfurter.dev</code> (your amounts are converted locally and are not sent). " +
-        "Both tools say so on their page.</li>" +
-        "<li><strong>Coffee &amp; feedback, only if you use them</strong> — buying a coffee requests a QR code for " +
-        "the amount you chose (<code>/api/coffee-qr</code>); the payment ID stays server-side and is never in the " +
-        "page. Feedback sends only the name/message you type, and only when you press Send " +
-        "(<code>/api/feedback</code>, forwarded to the owner's inbox).</li>" +
-        "<li><strong>Quick search (⌘K)</strong> — on tool pages it fetches this site's own " +
-        "<code>/sitemap.xml</code> to list tool names, cached for your session.</li>" +
-        "<li><strong>On your device only</strong> — favourites, recently-used tools and the search cache are kept " +
-        "in your browser's local/session storage. Clearing site data removes them.</li></ul>" +
-        "<h3>Verify it yourself (2 minutes)</h3><ol>" +
-        "<li>Open your browser's DevTools (<span class='tfa-kbd'>F12</span>, or right-click → Inspect) and go to the <strong>Network</strong> tab.</li>" +
-        "<li>Clear the list, then use any tool with a real file — compress a PDF, remove photo metadata, draw on Air Canvas.</li>" +
-        "<li>You'll see the page/assets, maybe a one-time library or model download, and the analytics beacon. " +
-        "You will <strong>not</strong> see any request uploading your file — there is nowhere for it to go.</li>" +
-        "<li>Extra proof: after a tool has loaded once, switch your device to aeroplane mode and use it again. " +
-        "Most tools keep working fully offline, which is only possible because everything happens locally. " +
-        "(Dictionary and currency rates need the internet, as labelled.)</li></ol>" +
-        "<p>Honest limits: this describes what the site's own code does. Your browser, extensions, network " +
-        "provider and the CDNs above can still see that you visited — as with any website. If you ever spot a " +
-        "request that doesn't match this list, please send feedback and it will be investigated.</p>" +
-        "</div>";
-      document.body.appendChild(privacyOverlay);
-      document.body.style.overflow = "hidden";
-      requestAnimationFrame(function () { if (privacyOverlay) privacyOverlay.classList.add("open"); });
-      privacyOverlay.querySelector(".modal-close").addEventListener("click", closePrivacy);
-      privacyOverlay.addEventListener("click", function (e) {
-        if (e.target === privacyOverlay) closePrivacy();
-      });
-      var closeBtn = privacyOverlay.querySelector(".modal-close");
-      if (closeBtn) closeBtn.focus();
-    }
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && privacyOverlay) closePrivacy();
-    });
-
-    /* Footer links: About list + bottom bar (footer markup is build-time,
-       so the links are added here on every page). */
-    var footer = document.querySelector("footer.site");
-    if (footer) {
-      function privacyLink() {
-        var b = document.createElement("button");
-        b.type = "button";
-        b.className = "tfa-foot-link";
-        b.textContent = "🔒 Privacy proof — verify it yourself";
-        b.addEventListener("click", openPrivacy);
-        return b;
-      }
-      var aboutList = footer.querySelectorAll(".foot-grid ul");
-      if (aboutList.length) {
-        var li = document.createElement("li");
-        li.appendChild(privacyLink());
-        aboutList[aboutList.length - 1].appendChild(li);
-      }
-      var bottom = footer.querySelector(".foot-bottom");
-      if (bottom) {
-        var span = document.createElement("span");
-        span.appendChild(privacyLink());
-        bottom.appendChild(span);
-      }
-    }
   })();
 
   /* ================= accessibility fixes (UI/UX audit 2026-12-17) =========
@@ -603,15 +503,15 @@
     var style = document.createElement("style");
     style.textContent =
       ".tfa-nav-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;" +
-      "padding:6px 13px;cursor:pointer;font:600 14px inherit;color:var(--ink);background:#fff;" +
+      "padding:6px 13px;cursor:pointer;font:600 14px inherit;color:var(--ink);background:var(--card);" +
       "border:1.5px solid var(--line);border-radius:999px;transition:border-color .15s,box-shadow .15s,transform .12s}" +
       ".tfa-nav-btn:hover{border-color:var(--brand);box-shadow:0 4px 14px rgba(11,122,92,.18)}" +
       ".tfa-nav-btn:active{transform:scale(.96)}" +
       ".tfa-nav-btn:focus-visible,.tfa-share-btn:focus-visible{outline:3px solid var(--brand);outline-offset:2px}" +
       ".tfa-install-btn{background:var(--brand);border-color:var(--brand);color:#fff}" +
       ".tfa-share-btn{display:inline-flex;align-items:center;gap:7px;min-height:44px;margin-top:12px;" +
-      "padding:8px 16px;cursor:pointer;font:650 14.5px inherit;color:var(--brand-dark);background:#eaf6f1;" +
-      "border:1.5px solid #bfe3d4;border-radius:999px;transition:border-color .15s,transform .12s}" +
+      "padding:8px 16px;cursor:pointer;font:650 14.5px inherit;color:var(--brand-dark);background:var(--brand-soft);" +
+      "border:1.5px solid var(--brand-soft-border);border-radius:999px;transition:border-color .15s,transform .12s}" +
       ".tfa-share-btn:hover{border-color:var(--brand)}" +
       ".tfa-share-btn:active{transform:scale(.96)}" +
       "@media(max-width:680px){nav.main{gap:7px}.tfa-install-btn .tfa-install-word{display:none}" +

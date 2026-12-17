@@ -2766,5 +2766,13 @@
   "desc": "Solve equations, derivatives and integrals with steps",
   "icon": "➗",
   "popular": false
+ },
+ {
+  "slug": "voice-translator-indian-girl",
+  "name": "Voice Translator — Indian Girl Voice",
+  "cat": "Video & Audio",
+  "desc": "Speak or type and hear it back in a sweet Indian girl voice",
+  "icon": "🎙️",
+  "popular": true
  }
 ]
