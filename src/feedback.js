@@ -70,6 +70,7 @@
     }, 250);
   }
   document.addEventListener("click", function (e) {
+    if (e.target.closest && e.target.closest(".modal-overlay")) return;
     var b = e.target.closest ? e.target.closest("[data-feedback], a[href^=\"mailto:\"]") : null;
     if (!b) return;
     e.preventDefault();

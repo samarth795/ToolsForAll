@@ -251,7 +251,7 @@
       if (!preset.value) return;
       var parts = preset.value.split(":");
       width.value = parts[0] === "239" ? 2390 : Number(parts[0]) * 100;
-      height.value = Number(parts[1]) * 100;
+      height.value = parts[0] === "239" ? 1000 : Number(parts[1]) * 100;
       render();
     });
 
