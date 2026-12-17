@@ -1,6 +1,6 @@
 :root{
   --ink:#14202e; --muted:#5b6b7c; --line:#e3e9f0; --bg:#f7f9fb; --card:#fff;
-  --brand:#0b7a5c; --brand-dark:#08614a; --accent:#f59e0b; --danger:#dc2626;
+  --brand:#0b7a5c; --brand-dark:#08614a; --accent:#f59e0b; --danger:#b91c1c;
   --radius:14px; --shadow:0 1px 3px rgba(16,42,67,.07),0 6px 20px rgba(16,42,67,.05);
 }
 *{box-sizing:border-box}
@@ -222,3 +222,34 @@ canvas.draw{border:1.5px solid var(--line);border-radius:12px;background:#fff;ma
 }
 
 .coffee-qr[hidden]{display:none}
+
+/* ---- UI/UX audit fixes (2026-12-17): focus, CLS reserve, touch targets ---- */
+/* Visible keyboard focus everywhere (inputs previously relied on a border
+   colour change alone, with outline:none). */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,
+textarea:focus-visible,[tabindex]:focus-visible{
+  outline:3px solid var(--brand);outline-offset:2px}
+footer.site a:focus-visible,footer.site button:focus-visible{outline-color:#f2b04a}
+.input:focus,.search-box input:focus{
+  border-color:var(--brand);box-shadow:0 0 0 3px rgba(11,122,92,.28)}
+/* Reserve space while a tool renders: the static page ships only
+   "Loading tool…" in the panel, so without this the related-tools section
+   and footer jump down (measured CLS 0.36–0.48 at 390px). The reserve
+   applies only to that loading state, so small tools keep their size. */
+.tool-panel:has(>p.note:only-child){min-height:480px}
+/* Touch targets: header/footer/breadcrumb/checkbox rows were 19–36px tall. */
+.logo{min-height:44px}
+.crumbs a{display:inline-block;padding:12px 6px;margin:-12px -6px}
+footer.site li{margin:0}
+footer.site li a,footer.site .tfa-foot-link,
+.foot-bottom a,.foot-bottom .tfa-foot-link{
+  display:inline-flex;align-items:center;min-height:40px;padding:4px 0}
+.check{min-height:40px}
+/* Skip link (injected by home.js): hidden until keyboard-focused. */
+.tfa-skip{position:absolute;left:12px;top:-60px;z-index:500;background:#fff;
+  color:var(--brand-dark);font-weight:700;padding:12px 18px;border-radius:10px;
+  box-shadow:var(--shadow);transition:top .15s ease}
+.tfa-skip:focus{top:12px}
+@media (prefers-reduced-motion: reduce){.tfa-skip{transition:none}}
+main[tabindex="-1"]:focus{outline:none}
+#toast{pointer-events:none}

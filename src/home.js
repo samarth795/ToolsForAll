@@ -48,7 +48,7 @@
     style.textContent =
       ".tfa-kbd{display:inline-flex;align-items:center;gap:2px;font:600 12px/1 inherit;color:var(--muted);" +
       "background:#eef3f7;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:4px 6px}" +
-      ".tfa-cmdk-btn{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:6px 12px;cursor:pointer;" +
+      ".tfa-cmdk-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;min-width:44px;padding:6px 12px;cursor:pointer;" +
       "font:600 14px inherit;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:999px;" +
       "transition:border-color .15s,box-shadow .15s,transform .12s}" +
       ".tfa-cmdk-btn:hover{border-color:var(--brand);box-shadow:0 4px 14px rgba(11,122,92,.18)}" +
@@ -72,7 +72,7 @@
       ".tfa-result.active{background:#eaf6f1;box-shadow:inset 0 0 0 1.5px #bfe3d4}" +
       ".tfa-result .tfa-r-name{font-weight:700;font-size:15.5px}" +
       ".tfa-result .tfa-r-desc{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
-      ".tfa-result .tfa-r-cat{margin-left:auto;flex:none;font-size:11.5px;font-weight:700;color:var(--brand-dark);" +
+      ".tfa-result .tfa-r-cat{margin-left:auto;flex:none;font-size:12px;font-weight:700;color:var(--brand-dark);" +
       "background:#eaf6f1;border-radius:999px;padding:3px 9px}" +
       ".tfa-result .tfa-r-main{min-width:0}" +
       ".tfa-empty{padding:26px 18px;text-align:center;color:var(--muted)}" +
@@ -450,6 +450,148 @@
         bottom.appendChild(span);
       }
     }
+  })();
+
+  /* ================= accessibility fixes (UI/UX audit 2026-12-17) =========
+     home.js runs on every page after the tool UI renders, so the shared
+     fixes live here instead of in each tool module. */
+  (function a11yFixes() {
+    /* Skip link: first tab stop jumps past the header (home has ~870
+       focusable elements). */
+    var main = document.querySelector("main");
+    if (main) {
+      if (!main.id) main.id = "main-content";
+      main.setAttribute("tabindex", "-1");
+      var skip = document.createElement("a");
+      skip.className = "tfa-skip";
+      skip.href = "#" + main.id;
+      skip.textContent = "Skip to content";
+      document.body.insertBefore(skip, document.body.firstChild);
+    }
+
+    /* Toast live region: pre-create #toast so screen readers announce
+       "Copied" / errors (core.js reuses the element by id). */
+    if (!document.getElementById("toast")) {
+      var toast = document.createElement("div");
+      toast.id = "toast";
+      toast.setAttribute("role", "status");
+      toast.setAttribute("aria-live", "polite");
+      document.body.appendChild(toast);
+    }
+
+    /* Tool field labels are rendered as siblings of their control with no
+       for/id, so they were visual-only. Associate them (and hints), now
+       and whenever a tool re-renders its panel. */
+    var fieldSeq = 0;
+    function associateLabels(root) {
+      (root || document).querySelectorAll(".field").forEach(function (field) {
+        var label = field.querySelector(":scope > label");
+        var control = field.querySelector("input,select,textarea");
+        if (!label || !control || label.htmlFor || label.contains(control)) return;
+        if (!control.id) {
+          do { fieldSeq++; control.id = "tfa-field-" + fieldSeq; }
+          while (document.querySelectorAll("#" + control.id).length > 1);
+        }
+        label.htmlFor = control.id;
+        var hint = field.querySelector(":scope > .hint");
+        if (hint && !control.getAttribute("aria-describedby")) {
+          if (!hint.id) hint.id = control.id + "-hint";
+          control.setAttribute("aria-describedby", hint.id);
+        }
+      });
+    }
+    associateLabels(document);
+    var toolRoot = document.getElementById("tool-root");
+    if (toolRoot && window.MutationObserver) {
+      var labelTimer = null;
+      new MutationObserver(function () {
+        clearTimeout(labelTimer);
+        labelTimer = setTimeout(function () { associateLabels(toolRoot); }, 60);
+      }).observe(toolRoot, { childList: true, subtree: true });
+    }
+
+    /* Coffee / feedback modals (.modal-overlay) declared aria-modal but
+       never took or trapped focus: Tab walked the page behind them and
+       focus was lost on close. Trap Tab inside, move focus in on open,
+       restore it to the trigger on close, and expose state that was
+       visual-only (selected coffee amount, feedback status). */
+    var modalTrigger = null;
+    function focusables(overlay) {
+      return Array.prototype.filter.call(
+        overlay.querySelectorAll("a[href],button:not([disabled]),input,select,textarea,[tabindex]"),
+        function (e) {
+          var r = e.getBoundingClientRect();
+          return r.width > 0 && r.height > 0 && e.tabIndex >= 0;
+        });
+    }
+    function syncCoffeeAmounts(overlay) {
+      overlay.querySelectorAll(".coffee-amt").forEach(function (b) {
+        b.setAttribute("aria-pressed",
+          b.classList.contains("selected") ? "true" : "false");
+      });
+    }
+    function onModalAdded(overlay) {
+      if (document.activeElement && !overlay.contains(document.activeElement)) {
+        modalTrigger = document.activeElement;
+      }
+      var status = overlay.querySelector("#fb-status");
+      if (status) {
+        status.setAttribute("role", "status");
+        status.setAttribute("aria-live", "polite");
+        var msg = overlay.querySelector("#fb-msg");
+        if (msg) msg.setAttribute("aria-describedby", "fb-status");
+      }
+      syncCoffeeAmounts(overlay);
+      overlay.addEventListener("click", function () {
+        setTimeout(function () { syncCoffeeAmounts(overlay); }, 0);
+      });
+      /* Feedback focuses its textarea itself; coffee needs focus moved in. */
+      if (!overlay.querySelector("#fb-msg")) {
+        setTimeout(function () {
+          if (!document.body.contains(overlay)) return;
+          if (overlay.contains(document.activeElement)) return;
+          var items = focusables(overlay);
+          if (items.length) items[0].focus();
+        }, 60);
+      }
+    }
+    if (window.MutationObserver) {
+      new MutationObserver(function (records) {
+        records.forEach(function (rec) {
+          rec.addedNodes.forEach(function (n) {
+            if (n.nodeType === 1 && n.classList && n.classList.contains("modal-overlay")) {
+              onModalAdded(n);
+            }
+          });
+          rec.removedNodes.forEach(function (n) {
+            if (n.nodeType === 1 && n.classList && n.classList.contains("modal-overlay")) {
+              if (modalTrigger && document.body.contains(modalTrigger) &&
+                  (!document.activeElement || document.activeElement === document.body ||
+                   n.contains(document.activeElement))) {
+                modalTrigger.focus();
+              }
+              modalTrigger = null;
+            }
+          });
+        });
+      }).observe(document.body, { childList: true });
+    }
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Tab") return;
+      var overlay = document.querySelector(".modal-overlay");
+      if (!overlay) return;
+      var items = focusables(overlay);
+      if (!items.length) return;
+      var first = items[0], last = items[items.length - 1];
+      if (!overlay.contains(document.activeElement)) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+      } else if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault(); last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault(); first.focus();
+      }
+    }, true);
   })();
 
   var search = document.getElementById("search");
