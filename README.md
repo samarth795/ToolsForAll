@@ -1,6 +1,6 @@
 # ToolsForAll — free online tools for everyone
 
-328 free small tools in one website: PDF, image, image metadata (EXIF) & privacy,
+346 free small tools in one website: PDF, image, image metadata (EXIF) & privacy,
 text, developer, Excel/CSV, office & business (resume, invoice, rent receipt,
 salary slip, GST), calculators, generators, daily/fun and social-media tools.
 For students, office/corporate users, job seekers, business owners, developers

@@ -594,6 +594,227 @@
     }, true);
   })();
 
+
+  /* ================= growth features (PWA + Hindi UI + share) =============
+     home.js loads on every page, so service-worker registration, the
+     install prompt, the EN/हिन्दी toggle and the tool-page share button
+     all live here. Design tokens match the existing shiny look. */
+  (function growthFeatures() {
+    var style = document.createElement("style");
+    style.textContent =
+      ".tfa-nav-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;" +
+      "padding:6px 13px;cursor:pointer;font:600 14px inherit;color:var(--ink);background:#fff;" +
+      "border:1.5px solid var(--line);border-radius:999px;transition:border-color .15s,box-shadow .15s,transform .12s}" +
+      ".tfa-nav-btn:hover{border-color:var(--brand);box-shadow:0 4px 14px rgba(11,122,92,.18)}" +
+      ".tfa-nav-btn:active{transform:scale(.96)}" +
+      ".tfa-nav-btn:focus-visible,.tfa-share-btn:focus-visible{outline:3px solid var(--brand);outline-offset:2px}" +
+      ".tfa-install-btn{background:var(--brand);border-color:var(--brand);color:#fff}" +
+      ".tfa-share-btn{display:inline-flex;align-items:center;gap:7px;min-height:44px;margin-top:12px;" +
+      "padding:8px 16px;cursor:pointer;font:650 14.5px inherit;color:var(--brand-dark);background:#eaf6f1;" +
+      "border:1.5px solid #bfe3d4;border-radius:999px;transition:border-color .15s,transform .12s}" +
+      ".tfa-share-btn:hover{border-color:var(--brand)}" +
+      ".tfa-share-btn:active{transform:scale(.96)}" +
+      "@media(max-width:680px){nav.main{gap:7px}.tfa-install-btn .tfa-install-word{display:none}" +
+      "nav.main a[href^='mailto:'],nav.main a[href='/#tools']{display:none}" +
+      ".tfa-nav-btn{padding:6px 10px}}" +
+      "@media(prefers-reduced-motion:reduce){.tfa-nav-btn,.tfa-share-btn{transition:none}}";
+    document.head.appendChild(style);
+    var nav = document.querySelector("nav.main");
+
+    /* ---------- PWA: service worker + install prompt ---------- */
+    if ("serviceWorker" in navigator &&
+        (location.protocol === "https:" || location.hostname === "localhost" ||
+         location.hostname === "127.0.0.1")) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(function () {
+          /* offline support is a bonus; never break the page for it */
+        });
+      });
+    }
+    var deferredInstall = null, installBtn = null;
+    window.addEventListener("beforeinstallprompt", function (e) {
+      e.preventDefault();
+      deferredInstall = e;
+      if (installBtn) { installBtn.hidden = false; return; }
+      installBtn = document.createElement("button");
+      installBtn.type = "button";
+      installBtn.className = "tfa-nav-btn tfa-install-btn";
+      installBtn.setAttribute("aria-label", "Install ToolsForAll app");
+      installBtn.innerHTML = "📲 <span class='tfa-install-word'>Install app</span>";
+      installBtn.addEventListener("click", function () {
+        if (!deferredInstall) return;
+        var promptEvent = deferredInstall;
+        deferredInstall = null;
+        promptEvent.prompt();
+        if (promptEvent.userChoice) {
+          promptEvent.userChoice.then(function () {
+            if (installBtn) installBtn.hidden = true;
+          }).catch(function () { /* ignore */ });
+        }
+      });
+      if (nav) nav.appendChild(installBtn);
+      else {
+        var foot = document.querySelector("footer.site .foot-bottom");
+        if (foot) foot.appendChild(installBtn);
+      }
+    });
+    window.addEventListener("appinstalled", function () {
+      deferredInstall = null;
+      if (installBtn) installBtn.hidden = true;
+    });
+
+    /* ---------- Hindi UI basics (hero / search / categories) ----------
+       Only chrome text is translated. Tool names, data-search and
+       data-cat are never touched, so search, category filter and
+       favourites keep working identically in both languages. */
+    var HI_CATS = {
+      "PDF": "PDF", "Image": "इमेज", "Metadata & Privacy": "मेटाडेटा और प्राइवेसी",
+      "Text": "टेक्स्ट", "Developer": "डेवलपर", "Excel & Data": "Excel और डेटा",
+      "Office & Business": "ऑफ़िस और बिज़नेस", "Calculators": "कैलकुलेटर",
+      "Generators": "जनरेटर", "Daily & Fun": "रोज़मर्रा और मज़ा",
+      "Social Media": "सोशल मीडिया", "Video & Audio": "वीडियो और ऑडियो",
+      "File Tools": "फ़ाइल टूल्स"
+    };
+    var HI = {
+      heroSub: "PDF कन्वर्टर, इमेज टूल्स, मेटाडेटा रिमूवर, रिज़्यूमे और इनवॉइस मेकर, कैलकुलेटर और बहुत कुछ — छात्रों, ऑफ़िस, बिज़नेस और रोज़मर्रा की ज़िंदगी के लिए।",
+      recent: "हाल में इस्तेमाल किए गए", recentSub: "अपने पिछले टूल्स पर तुरंत वापस जाएँ।",
+      startHere: "⭐ यहाँ से शुरू करें", startHereSub: "चुने हुए रोज़मर्रा के टूल्स — शुरुआत के लिए बढ़िया जगह।",
+      guides: "📚 गाइड", guidesSub: "परीक्षा फोटो, WhatsApp वीडियो और रोज़ की परेशानियों के लिए स्टेप-बाय-स्टेप मदद।"
+    };
+    var HI_NAV = { "All tools": "सभी टूल्स", "Start here": "यहाँ से शुरू करें",
+      "Guides": "गाइड", "Feedback": "फ़ीडबैक" };
+    var HI_TRUST = ["🔒 फ़ाइलें आपके ब्राउज़र से बाहर नहीं जातीं", "🆓 100% मुफ़्त",
+      "🚫 साइन-अप नहीं", "📱 मोबाइल पर भी चलता है"];
+    function remember(el, key, value) {
+      if (el && el.dataset[key] === undefined) el.dataset[key] = value;
+    }
+    function applyLang(lang) {
+      var hi = lang === "hi";
+      document.documentElement.lang = hi ? "hi" : "en";
+      try { localStorage.setItem("tfa-lang", hi ? "hi" : "en"); } catch (e) { /* ignore */ }
+      /* hero heading (keeps the live tool count) */
+      var h1 = document.querySelector(".hero h1");
+      if (h1) {
+        remember(h1, "enHtml", h1.innerHTML);
+        var count = parseInt(h1.getAttribute("data-tool-count") || "", 10);
+        if (hi && count) h1.innerHTML = count + " मुफ़्त टूल्स, <em>सबके लिए</em>";
+        else if (!hi) h1.innerHTML = h1.dataset.enHtml;
+      }
+      document.querySelectorAll("[data-i18n]").forEach(function (el) {
+        remember(el, "enText", el.textContent);
+        var key = el.getAttribute("data-i18n");
+        el.textContent = hi && HI[key] ? HI[key] : el.dataset.enText;
+      });
+      var searchInput = document.getElementById("search");
+      if (searchInput) {
+        remember(searchInput, "enPh", searchInput.placeholder);
+        var n = parseInt(searchInput.getAttribute("data-tool-count") || "", 10);
+        searchInput.placeholder = hi && n
+          ? n + " टूल्स खोजें… जैसे “compress pdf”" : searchInput.dataset.enPh;
+        searchInput.setAttribute("aria-label", hi ? "टूल्स खोजें" : "Search tools");
+      }
+      document.querySelectorAll(".trust span").forEach(function (el, i) {
+        remember(el, "enText", el.textContent);
+        el.textContent = hi && HI_TRUST[i] ? HI_TRUST[i] : el.dataset.enText;
+      });
+      document.querySelectorAll("nav.main a").forEach(function (a) {
+        remember(a, "enText", a.textContent.trim());
+        a.textContent = hi && HI_NAV[a.dataset.enText] ? HI_NAV[a.dataset.enText] : a.dataset.enText;
+      });
+      /* category chips: label only — data-cat (filter key) is untouched */
+      document.querySelectorAll(".cat-chip").forEach(function (chip) {
+        remember(chip, "enText", chip.textContent);
+        if (!hi) { chip.textContent = chip.dataset.enText; return; }
+        var cat = chip.getAttribute("data-cat");
+        var m = chip.dataset.enText.match(/\((\d+)\)\s*$/);
+        var suffix = m ? " (" + m[1] + ")" : "";
+        if (cat === "All") chip.textContent = "सभी टूल्स" + suffix;
+        else if (cat === "__fav") chip.textContent = "★ पसंदीदा";
+        else if (HI_CATS[cat]) chip.textContent = HI_CATS[cat] + suffix;
+      });
+      /* category section headings */
+      document.querySelectorAll(".cat-section").forEach(function (sec) {
+        var cat = sec.getAttribute("data-cat-section");
+        var h2 = sec.querySelector("h2"), sub = sec.querySelector(".sub");
+        if (h2) {
+          remember(h2, "enText", h2.textContent);
+          h2.textContent = hi && HI_CATS[cat] ? HI_CATS[cat] + " टूल्स" : h2.dataset.enText;
+        }
+        if (sub) {
+          remember(sub, "enText", sub.textContent);
+          var m = sub.dataset.enText.match(/^(\d+)/);
+          sub.textContent = hi && HI_CATS[cat] && m
+            ? m[1] + " मुफ़्त " + HI_CATS[cat] + " टूल्स, आपके ब्राउज़र में चलते हैं।"
+            : sub.dataset.enText;
+        }
+      });
+      if (langBtn) {
+        langBtn.textContent = hi ? "EN" : "हिन्दी";
+        langBtn.setAttribute("aria-pressed", hi ? "true" : "false");
+        langBtn.setAttribute("aria-label",
+          hi ? "Switch language to English" : "भाषा हिन्दी में बदलें (Switch to Hindi)");
+        langBtn.lang = hi ? "en" : "hi";
+      }
+    }
+    var langBtn = null;
+    if (nav) {
+      langBtn = document.createElement("button");
+      langBtn.type = "button";
+      langBtn.className = "tfa-nav-btn tfa-lang-btn";
+      langBtn.addEventListener("click", function () {
+        applyLang(document.documentElement.lang === "hi" ? "en" : "hi");
+      });
+      nav.appendChild(langBtn);
+    }
+    var savedLang = "en";
+    try { savedLang = localStorage.getItem("tfa-lang") || "en"; } catch (e) { /* ignore */ }
+    applyLang(savedLang === "hi" ? "hi" : "en");
+
+    /* ---------- share button on tool pages ---------- */
+    var toolHead = document.querySelector(".tool-head");
+    if (toolHead && location.pathname.indexOf("/tools/") === 0) {
+      var shareBtn = document.createElement("button");
+      shareBtn.type = "button";
+      shareBtn.className = "tfa-share-btn";
+      shareBtn.textContent = "🔗 Share this tool";
+      shareBtn.setAttribute("aria-label", "Share this tool or copy its link");
+      var resetTimer = null;
+      function copied() {
+        shareBtn.textContent = "✅ Link copied";
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(function () { shareBtn.textContent = "🔗 Share this tool"; }, 2200);
+      }
+      function copyLink() {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(location.href).then(copied, function () { legacyCopy(); });
+        } else legacyCopy();
+      }
+      function legacyCopy() {
+        var ta = document.createElement("textarea");
+        ta.value = location.href;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); copied(); }
+        catch (e) { shareBtn.textContent = location.href; }
+        ta.remove();
+      }
+      shareBtn.addEventListener("click", function () {
+        var h1 = toolHead.querySelector("h1");
+        var title = h1 ? h1.textContent.trim() + " — ToolsForAll" : document.title;
+        if (navigator.share) {
+          navigator.share({ title: title, text: title, url: location.href })
+            .catch(function (e) {
+              if (e && e.name === "AbortError") return; /* user closed sheet */
+              copyLink();
+            });
+        } else copyLink();
+      });
+      (toolHead.querySelector("div:last-child") || toolHead).appendChild(shareBtn);
+    }
+  })();
+
   var search = document.getElementById("search");
   var catBar = document.getElementById("cat-bar");
   if (!search || !catBar) return; // tool page
@@ -639,6 +860,8 @@
       sec.style.display = any ? "" : "none";
     });
     if (popularSection) popularSection.style.display = filtering ? "none" : "";
+    var gb = document.getElementById("guides-block");
+    if (gb) gb.style.display = filtering ? "none" : "";
     var rb = document.getElementById("recent-block");
     if (rb && filtering) rb.style.display = "none";
     else if (rb) rb.style.display = "";

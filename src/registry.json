@@ -2622,5 +2622,149 @@
   "desc": "Split trip expenses with friends and settle who pays whom",
   "icon": "🧾",
   "popular": true
+ },
+ {
+  "slug": "auto-captions-generator",
+  "name": "Auto Captions & Subtitles",
+  "cat": "Video & Audio",
+  "desc": "Generate subtitles from audio/video on-device, export SRT/VTT",
+  "icon": "💬",
+  "popular": true
+ },
+ {
+  "slug": "exam-photo-signature-presets",
+  "name": "Exam Photo & Signature Presets",
+  "cat": "Image",
+  "desc": "SSC, UPSC, NEET, IBPS photo and signature size presets",
+  "icon": "🪪",
+  "popular": true
+ },
+ {
+  "slug": "pdf-to-word-tables-excel",
+  "name": "PDF to Word & Tables to Excel",
+  "cat": "PDF",
+  "desc": "Convert text PDFs to Word and tables to Excel",
+  "icon": "📄",
+  "popular": true
+ },
+ {
+  "slug": "magic-eraser",
+  "name": "Magic Eraser",
+  "cat": "Image",
+  "desc": "Paint over objects to remove them from photos",
+  "icon": "🪄",
+  "popular": true
+ },
+ {
+  "slug": "audio-noise-remover",
+  "name": "Audio Noise Remover",
+  "cat": "Video & Audio",
+  "desc": "Clean background noise from voice recordings",
+  "icon": "🎙️",
+  "popular": false
+ },
+ {
+  "slug": "reels-reframer-status-splitter",
+  "name": "Reels Reframer & Status Splitter",
+  "cat": "Video & Audio",
+  "desc": "Reframe video to 9:16 and split for WhatsApp status",
+  "icon": "🎬",
+  "popular": true
+ },
+ {
+  "slug": "video-compressor-target-size",
+  "name": "Video Compressor to Target Size",
+  "cat": "Video & Audio",
+  "desc": "Compress video to 10, 16, 25 or 50 MB",
+  "icon": "🗜️",
+  "popular": true
+ },
+ {
+  "slug": "laser-eyes-camera",
+  "name": "Laser Eyes Camera",
+  "cat": "Daily & Fun",
+  "desc": "Laser beams from your eyes to your fingertips",
+  "icon": "👁️",
+  "popular": true
+ },
+ {
+  "slug": "eyebrow-tetris",
+  "name": "Eyebrow Tetris",
+  "cat": "Daily & Fun",
+  "desc": "Play Tetris with eyebrows, mouth and head tilts",
+  "icon": "🧱",
+  "popular": false
+ },
+ {
+  "slug": "teach-your-own-gesture",
+  "name": "Teach Your Own Gesture",
+  "cat": "Daily & Fun",
+  "desc": "Train custom hand gestures in your browser",
+  "icon": "✋",
+  "popular": false
+ },
+ {
+  "slug": "hand-controlled-3d-lab",
+  "name": "Hand-Controlled 3D Lab",
+  "cat": "Daily & Fun",
+  "desc": "Rotate solar system, DNA and atoms with your hand",
+  "icon": "🪐",
+  "popular": false
+ },
+ {
+  "slug": "chat-with-pdf",
+  "name": "Chat with Your PDF",
+  "cat": "PDF",
+  "desc": "Ask questions and get passages with page numbers",
+  "icon": "💬",
+  "popular": true
+ },
+ {
+  "slug": "offline-translator-en-hi",
+  "name": "Offline Translator EN-HI",
+  "cat": "Text",
+  "desc": "Translate English and Hindi on-device",
+  "icon": "🌐",
+  "popular": false
+ },
+ {
+  "slug": "3d-depth-photo",
+  "name": "3D Depth Photo",
+  "cat": "Image",
+  "desc": "Turn a photo into a parallax 3D effect",
+  "icon": "🧊",
+  "popular": false
+ },
+ {
+  "slug": "daily-word-game",
+  "name": "Daily Word Game",
+  "cat": "Daily & Fun",
+  "desc": "Hindi and Gujarati daily word puzzle",
+  "icon": "🔤",
+  "popular": false
+ },
+ {
+  "slug": "excel-power-pack",
+  "name": "Excel Power Pack",
+  "cat": "Excel & Data",
+  "desc": "Merge, dedupe, join and split Excel files",
+  "icon": "📊",
+  "popular": false
+ },
+ {
+  "slug": "shop-standee-link-kit",
+  "name": "Shop Standee & Link Kit",
+  "cat": "Office & Business",
+  "desc": "Printable UPI standee and QR kit for shops",
+  "icon": "🏪",
+  "popular": false
+ },
+ {
+  "slug": "math-solver",
+  "name": "Math Solver",
+  "cat": "Calculators",
+  "desc": "Solve equations, derivatives and integrals with steps",
+  "icon": "➗",
+  "popular": false
  }
 ]
