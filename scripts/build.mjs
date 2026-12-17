@@ -17,7 +17,7 @@ const CAT_MODULE = {
   "PDF": ["pdf.js", "pdf2.js", "batch3-pdf.js", "batch6-useful2.js"], "Image": ["image.js", "image2.js", "batch3-image.js", "batch4-image.js", "batch6-useful2.js", "batch7-creator.js"],
   "Metadata & Privacy": ["metadata.js", "batch4-privacy.js", "batch6-useful2.js", "batch7-useful.js"], "Text": ["text.js", "text2.js", "batch3-text.js", "batch4-text.js", "batch6-useful2.js", "batch7-useful.js"],
   "Developer": ["dev.js", "dev2.js", "batch3-dev.js", "batch6-useful2.js"], "Excel & Data": ["data.js", "batch3-data.js", "batch7-useful.js"],
-  "Office & Business": ["office.js", "office2.js", "batch3-office.js", "batch4-office.js", "batch6-useful1.js", "batch7-creator.js"], "Calculators": ["calc.js", "calc2.js", "batch3-calc.js", "batch4-calc.js", "batch6-useful1.js"],
+  "Office & Business": ["office.js", "office2.js", "batch3-office.js", "batch4-office.js", "batch6-useful1.js", "batch7-creator.js"], "Calculators": ["calc.js", "calc2.js", "batch3-calc.js", "batch4-calc.js", "batch6-useful1.js", "batch7-splitbill.js"],
   "Generators": ["gen.js", "batch4-text.js", "batch6-useful1.js"], "Daily & Fun": ["daily.js", "daily2.js", "batch3-daily.js", "batch5-camera.js", "batch5-camera2.js", "batch6-camera1.js", "batch6-camera2.js", "batch6-camera3.js", "batch7-camera1.js", "batch7-camera2.js", "batch7-useful.js"],
   "Social Media": ["social.js", "batch3-social.js", "batch7-creator.js"], "Video & Audio": ["media.js"], "File Tools": ["files.js", "batch3-files.js"],
 };

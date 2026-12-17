@@ -2614,5 +2614,13 @@
   "desc": "Test your Devanagari Hindi typing speed",
   "icon": "⌨️",
   "popular": false
+ },
+ {
+  "slug": "split-bill-friend",
+  "name": "Split Bill Friend",
+  "cat": "Calculators",
+  "desc": "Split trip expenses with friends and settle who pays whom",
+  "icon": "🧾",
+  "popular": true
  }
 ]
